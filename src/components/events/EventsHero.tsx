@@ -1,7 +1,4 @@
-import { Great_Vibes } from "next/font/google";
 import styles from "./EventsHero.module.css";
-
-const script = Great_Vibes({ weight: "400", subsets: ["latin"], display: "swap" });
 
 export default function EventsHero() {
   return (
@@ -34,7 +31,6 @@ export default function EventsHero() {
             </div>
             <span className={styles.paperLine} />
           </div>
-          <p className={`${styles.note} ${script.className}`}>There is a seat for you.</p>
         </div>
       </div>
     </section>
