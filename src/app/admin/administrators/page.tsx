@@ -5,6 +5,7 @@ import { KeyRound, ShieldCheck, UserPlus } from "lucide-react";
 import useDialogFocus from "@/hooks/useDialogFocus";
 
 type Admin = { id: number; displayName: string; email: string; lastSignInAt: string | null; active: boolean };
+const OWNER_EMAIL = "hello@cornerstonesocialcircle.com";
 const date = new Intl.DateTimeFormat("en-US", { dateStyle: "short", timeStyle: "medium" });
 
 async function api(path = "", options?: RequestInit) {
@@ -70,7 +71,7 @@ export default function AdministratorsPage() {
             <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--event-accent-soft)] font-semibold text-[var(--event-accent-strong)]">{admin.displayName.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase()}</div>
             <div className="min-w-0 flex-1"><h2 className="font-semibold text-[var(--event-heading)]">{admin.displayName}</h2><p className="truncate text-sm text-[var(--event-muted)]">{admin.email}</p><p className="mt-1 text-xs text-[var(--event-muted)]">{admin.lastSignInAt ? `Last sign-in ${date.format(new Date(admin.lastSignInAt))}` : "Has not signed in yet"}</p></div>
             <span className={`rounded-full px-3 py-1 text-xs font-semibold ${admin.active ? "bg-emerald-50 text-emerald-700" : "bg-neutral-100 text-neutral-600"}`}>{admin.active ? "Active" : "Disabled"}</span>
-            <div className="flex flex-wrap gap-2"><button disabled={pending === admin.id || !admin.active} onClick={() => void action(admin, "reset-password")} className="flex min-h-11 items-center gap-2 rounded-[var(--event-radius-sm)] border border-[var(--event-border)] px-3 py-2 text-sm disabled:opacity-50"><KeyRound size={15} />Reset password</button><button disabled={pending === admin.id} onClick={() => void action(admin, "active")} className="min-h-11 rounded-[var(--event-radius-sm)] border border-[var(--event-border)] px-3 py-2 text-sm disabled:opacity-50">{admin.active ? "Disable" : "Enable"}</button></div>
+            <div className="flex flex-wrap gap-2"><button disabled={pending === admin.id || !admin.active} onClick={() => void action(admin, "reset-password")} className="flex min-h-11 items-center gap-2 rounded-[var(--event-radius-sm)] border border-[var(--event-border)] px-3 py-2 text-sm disabled:opacity-50"><KeyRound size={15} />Reset password</button>{admin.email.toLowerCase() !== OWNER_EMAIL && <button disabled={pending === admin.id} onClick={() => void action(admin, "active")} className="min-h-11 rounded-[var(--event-radius-sm)] border border-[var(--event-border)] px-3 py-2 text-sm disabled:opacity-50">{admin.active ? "Disable" : "Enable"}</button>}</div>
           </article>)}
           {!loading && !error && !admins.length && <div className="p-10 text-center"><p className="font-semibold text-[var(--event-heading)]">No administrators yet</p><p className="mt-2 text-sm text-[var(--event-muted)]">Add the first administrator to enable account management.</p></div>}
         </div>
