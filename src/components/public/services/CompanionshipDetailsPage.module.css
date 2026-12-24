@@ -1,5 +1,5 @@
 /* Shared by the Companionship and Event planning pages. --main, --main-dark, --ink, --muted and --field are also read by the shared booking card. */
-.page { --main:#4d3b30; --main-dark:#392a21; --ink:#2f2a27; --muted:#5d554f; --line:#ddd0c1; --field:#8d8175; --soft:#f3ece3; background:#fbf8f4; color:var(--ink); font-size:18px; }
+.page { --main:#4d3b30; --main-dark:#392a21; --ink:#2f2a27; --muted:#5d554f; --line:#ddd4c5; --field:#8d8175; --soft:#f5f0e5; background:#faf7ef; color:var(--ink); font-size:18px; }
 .page h1,.page h2,.page h3 { margin:0; font-family:var(--font-cormorant),Georgia,serif; font-weight:600; font-variant-numeric:lining-nums; letter-spacing:-.015em; text-wrap:balance; }
 .page p { margin:0; line-height:1.6; text-wrap:pretty; }
 .page ul,.page ol { margin:0; padding:0; list-style:none; }
@@ -22,7 +22,7 @@
 .option>button:hover,.option>button[aria-expanded="true"] { background:var(--soft); }
 .option>button[aria-expanded="true"] { box-shadow:inset 4px 0 0 var(--main); color:var(--main); }
 .option>article { grid-column:2; grid-row:1/9; min-width:0; }
-.optionPhoto { position:relative; aspect-ratio:16/10; display:grid; place-items:center; overflow:hidden; margin-bottom:26px; border-radius:18px; background:#eee5da; }
+.optionPhoto { position:relative; aspect-ratio:16/10; display:grid; place-items:center; overflow:hidden; margin-bottom:26px; border-radius:18px; background:#f1e9dd; }
 .optionPhoto img { object-fit:cover; object-position:50% 12%; }
 .optionText { display:grid; grid-template-columns:1.15fr 1fr; gap:36px; }
 .optionText>div { min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
@@ -34,10 +34,10 @@
 .reasons svg { flex:none; margin-top:4px; color:var(--main); }
 
 .columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:44px 72px; align-items:center; padding-block:80px; }
-.audience { background:#ddcfc0; color:var(--main-dark); }
+.audience { background:#d9b29c; color:var(--main-dark); }
 .audience h2,.boundary h2 { font-size:clamp(34px,3.6vw,50px); line-height:1.06; }
 .audience ul { padding-top:26px; font-size:20px; line-height:1.45; }
-.audience ul li { gap:14px; padding:14px 0; border-top:1px solid #bfae9c; }
+.audience ul li { gap:14px; padding:14px 0; border-top:1px solid #b0836a; }
 .audience ul li svg { flex:none; margin-top:4px; }
 .price { display:flex; flex-direction:column; align-items:flex-start; gap:20px; }
 .price .rate { font-family:var(--font-cormorant),Georgia,serif; font-size:72px; font-weight:600; font-variant-numeric:lining-nums; line-height:1; }

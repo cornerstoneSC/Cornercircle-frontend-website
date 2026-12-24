@@ -1,12 +1,12 @@
-.strip,.header,.footer { --main:#4d3b30; --main-dark:#392a21; --ink:#2f2a27; --line:#ddd0c1; color:var(--ink); }
+.strip,.header,.footer { --main:#4d3b30; --main-dark:#392a21; --ink:#2f2a27; --line:#ddd4c5; color:var(--ink); }
 .inner { max-width:1240px; margin:0 auto; padding-inline:clamp(20px,4vw,48px); }
 :is(.strip,.header,.footer) a:focus-visible { outline:3px solid var(--main); outline-offset:3px; }
 
-.strip { background:#eee5da; color:var(--main); }
+.strip { background:#f1e9dd; color:var(--main); }
 .back { min-height:44px; display:inline-flex; align-items:center; gap:8px; font-size:16px; font-weight:500; }
 .back:hover,.footer a:hover { text-decoration:underline; text-underline-offset:4px; }
 
-.header { position:sticky; top:0; z-index:50; border-bottom:1px solid var(--line); background:#fbf8f4; }
+.header { position:sticky; top:0; z-index:50; border-bottom:1px solid var(--line); background:#faf7ef; }
 .bar { min-height:84px; display:flex; align-items:center; gap:34px; }
 .brand { flex:none; display:flex; align-items:center; gap:16px; }
 .brand img { width:196px; height:auto; }
@@ -17,7 +17,7 @@
 .book { min-height:50px; display:inline-flex; align-items:center; padding:10px 22px; border-radius:8px; background:var(--main); color:#fff; font-size:17px; font-weight:600; white-space:nowrap; }
 .book:hover { background:var(--main-dark); }
 
-.footer { border-top:1px solid var(--line); background:#fbf8f4; font-size:16px; }
+.footer { border-top:1px solid var(--line); background:#faf7ef; font-size:16px; }
 .footer .inner { min-height:84px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 24px; padding-block:12px; }
 .footer nav { display:flex; gap:26px; font-weight:500; }
 .footer nav a { min-height:44px; display:flex; align-items:center; }

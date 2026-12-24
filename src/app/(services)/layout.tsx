@@ -10,7 +10,7 @@ export default function ServicesLayout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <ServicesHeader googleBookingUrl={process.env.GOOGLE_APPOINTMENT_SCHEDULE_URL} />
-      <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#fbf8f4]">{children}</main>
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#faf7ef]">{children}</main>
       <ServicesFooter />
     </>
   );
