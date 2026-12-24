@@ -53,8 +53,7 @@ export default function CombinedServicesPage({ googleBookingUrl, content, onEdit
       </article>)}
     </div>
 
-    <section className={`${styles.inner} ${styles.compare}`} aria-labelledby="compare-heading">
-      <h2 id="compare-heading">{copy("comparisonTitle", { maxLength: 120 })}</h2>
+    <section className={`${styles.inner} ${styles.compare}`} aria-label="Compare our services">
       <table>
         <thead><tr><td />{services.map(({ key }) => <th key={key} scope="col">{content.copy[`${key}CardTitle`]}</th>)}</tr></thead>
         <tbody>{rows.map(({ label, cells }) => <tr key={label}>
