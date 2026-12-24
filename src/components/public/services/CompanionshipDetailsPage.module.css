@@ -9,8 +9,8 @@
 .button { min-height:58px; display:inline-flex; align-items:center; justify-content:center; padding:14px 28px; border-radius:8px; background:var(--green); color:#fff; font-size:18px; font-weight:600; line-height:1.3; text-align:center; }
 .button:hover { background:var(--green-dark); }
 
-.hero { padding-block:72px; background:var(--green); color:#fff; text-align:center; }
-.hero h1 { font-size:clamp(42px,6vw,88px); line-height:1; }
+.hero { padding-block:80px; background:var(--soft); color:var(--green); text-align:center; }
+.hero h1 { font-size:clamp(44px,6.4vw,92px); line-height:1; }
 
 /* Names in the left column; the chosen option fills the right column. On phones it opens under its name. */
 .options { display:grid; grid-template-columns:330px minmax(0,1fr); grid-template-rows:repeat(7,auto) 1fr; column-gap:clamp(36px,5vw,72px); padding-block:64px 88px; overflow-anchor:none; scroll-margin-top:76px; }
@@ -59,7 +59,7 @@
 
 @media(max-width:900px) {
   .columns,.process ol,.optionText { grid-template-columns:minmax(0,1fr); }
-  .hero { padding-block:48px; }
+  .hero { padding-block:52px; }
   .lead { font-size:19px; }
   .options { display:block; padding-block:52px 56px; }
   .options>h2 { font-size:38px; }
