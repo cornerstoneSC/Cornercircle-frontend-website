@@ -48,6 +48,15 @@ export type CurrentServicesContent = {
 };
 
 export const defaultServicesCopy: Record<string, string> = {
+  bookingHeroTitle: "It starts with a friendly conversation", bookingHeroText: "Personalized companionship and thoughtfully planned events across the South Bay and Peninsula. Your first 30‑minute consultation is free.",
+  bookingFormTitle: "Book your free consultation", bookingFormNote: "No payment is required today. Please don’t include sensitive medical information.",
+  compareTitle: "Two services, side by side",
+  companionshipSummaryFor: "Older adults, families arranging company for a loved one, and retirement-home residents", companionshipSummaryIncludes: "Friendly visits, errands and shopping, outings, shared meals, regular check-ins, family support", companionshipSummaryNext: "We confirm it’s a good fit, then you choose your dates", companionshipAsk: "Ask about companionship",
+  eventSummaryFor: "Retirement homes, senior communities, families, and local groups", eventSummaryIncludes: "Celebrations, creative programs, social experiences, community outings", eventSummaryPrice: "Custom proposal with clear pricing", eventSummaryNext: "Approve the written plan and secure your date with a deposit", eventAsk: "Ask about an event",
+  questionsTitle: "Good questions to ask before you call", questionsIntro: "If yours isn’t here, bring it to the consultation.",
+  question1: "Is this medical care?", question2: "Do I pay anything today?", question2Answer: "No. The 30-minute consultation is free, with no obligation. It is required before your first booking.",
+  question3: "Where do you work?", question3Answer: "We serve San Jose, Santa Clara, Saratoga, Sunnyvale, Palo Alto, Mountain View, Milpitas, Los Gatos, Los Altos, Campbell, and Cupertino.",
+  question4: "Can visits be regular?", question4Answer: "Yes. Recurring and extended visits can be discussed during your consultation.",
   mainPrimaryCta: "Book a free 30-minute consultation", mainSecondaryCta: "Our Location",
   servicesEyebrow: "Our services", servicesTitle: "How can we help?", servicesIntro: "Two ways to make life richer — the same caring team, the same personal approach.",
   companionshipCardTitle: "Companionship", companionshipCardTagline: "Real connections. Richer days.", companionshipCardDescription: "From shared interests to everyday outings, our team brings warmth, conversation, and joy to daily life.", companionshipCardLink: "Explore companionship",
