@@ -15,7 +15,7 @@ type CombinedServicesPageProps = {
 };
 
 const services = [
-  { key: "companionship", image: "companionshipCard", alt: "An older adult enjoying time with her companion", href: "/services/companionship" },
+  { key: "companionship", image: "mainHero", alt: "Two smiling women sitting together at a Cornerstone Social Circle gathering", href: "/services/companionship" },
   { key: "event", image: "eventCard", alt: "A thoughtfully arranged social gathering for older adults and their community", href: "/services/event-planning" },
 ] as const;
 
