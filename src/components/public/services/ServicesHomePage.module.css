@@ -8,6 +8,7 @@
 .button:hover { background:var(--main-dark); }
 
 .page .title { padding:64px 20px 48px; color:var(--main); font-size:clamp(42px,4.4vw,64px); line-height:1.06; text-align:center; }
+.pick,.picker,.facts { display:none; }
 .doors { max-width:1136px; margin:0 auto; padding-inline:clamp(20px,4vw,48px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; }
 .door { container-type:inline-size; overflow:hidden; display:flex; flex-direction:column; border-radius:16px; background:#f1e9dd; color:var(--main-dark); }
 .door:first-child { background:var(--accent); }
@@ -59,9 +60,25 @@
   .doors,.questionsInner { grid-template-columns:minmax(0,1fr); }
   .doors { gap:24px; }
   .photo { height:210px; }
+  .pick { display:block; position:absolute; opacity:0; pointer-events:none; }
+  .picker { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:0 20px 18px; padding:6px; border-radius:14px; background:#ece2d4; }
+  .picker label { min-height:54px; display:grid; place-items:center; padding:6px; border-radius:10px; color:var(--main); font-size:17px; font-weight:600; line-height:1.2; text-align:center; cursor:pointer; }
+  .pick:nth-of-type(1):checked ~ .picker label:nth-child(1),
+  .pick:nth-of-type(2):checked ~ .picker label:nth-child(2) { background:var(--main); color:#fff; }
+  .pick:nth-of-type(1):focus-visible ~ .picker label:nth-child(1),
+  .pick:nth-of-type(2):focus-visible ~ .picker label:nth-child(2) { outline:3px solid var(--main); outline-offset:3px; }
+  .pick:nth-of-type(1):checked ~ .doors .door:nth-child(2),
+  .pick:nth-of-type(2):checked ~ .doors .door:nth-child(1) { display:none; }
+  .pick ~ .doors { padding-bottom:56px; }
+  .facts { display:block; margin:6px 0 0; font-size:17px; line-height:1.5; }
+  .facts div { padding:12px 0; border-top:1px solid rgba(77,59,48,.28); }
+  .facts div:last-child { padding-bottom:0; }
+  .facts dt { color:var(--main); font-size:16px; font-weight:600; }
+  .facts dd { margin:2px 0 0; }
   .compare,.questionsInner,.talk { padding-block:56px; }
   .compare { padding-top:36px; }
   .compare tbody tr:first-child { border-top:0; }
+  .wideOnly { display:none; }
   .compare thead { display:none; }
   .compare :is(table,tbody,tr,th,td) { display:block; }
   .compare tbody tr { padding-block:22px; }

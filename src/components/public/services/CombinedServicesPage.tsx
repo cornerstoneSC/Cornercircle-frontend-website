@@ -37,8 +37,16 @@ export default function CombinedServicesPage({ googleBookingUrl, content, onEdit
   return <div className={styles.page}>
     <h1 className={styles.title}>{copy("servicesTitle", { maxLength: 120 })}</h1>
 
+    {/* On phones visitors pick one service at a time. The editor keeps everything visible. */}
+    {!onEditCopy && <>
+      {services.map(({ key }, index) => <input key={key} type="radio" name="service" id={`pick-${key}`} className={styles.pick} defaultChecked={index === 0} />)}
+      <div className={styles.picker}>
+        {services.map(({ key }) => <label key={key} htmlFor={`pick-${key}`}>{content.copy[`${key}CardTitle`]}</label>)}
+      </div>
+    </>}
+
     <div className={styles.doors}>
-      {services.map(({ key, image, alt, href }) => <article key={key} className={styles.door}>
+      {services.map(({ key, image, alt, href }, index) => <article key={key} className={styles.door}>
         <div className={styles.photo}>
           <Image src={content.images[image]} alt={alt} fill loading="eager" sizes="(max-width: 760px) 100vw, (max-width: 1136px) 50vw, 500px" unoptimized={content.images[image].startsWith("blob:")} />
           {photoControls?.[image]}
@@ -49,11 +57,14 @@ export default function CombinedServicesPage({ googleBookingUrl, content, onEdit
             <Link href={href} className={styles.button} aria-label={content.copy[`${key}CardLink`]}>{copy("exploreLabel", { maxLength: 20 })} <ArrowRight size={20} aria-hidden="true" /></Link>
           </div>
           <p>{copy(`${key}CardDescription`, long)}</p>
+          {!onEditCopy && <dl className={styles.facts}>
+            {rows.map(({ label, cells }) => <div key={label}><dt>{label}</dt><dd>{cells[index]}</dd></div>)}
+          </dl>}
         </div>
       </article>)}
     </div>
 
-    <section className={`${styles.inner} ${styles.compare}`} aria-label="Compare our services">
+    <section className={`${styles.inner} ${styles.compare} ${onEditCopy ? "" : styles.wideOnly}`} aria-label="Compare our services">
       <table>
         <thead><tr><td />{services.map(({ key }) => <th key={key} scope="col">{content.copy[`${key}CardTitle`]}</th>)}</tr></thead>
         <tbody>{rows.map(({ label, cells }) => <tr key={label}>
