@@ -72,7 +72,7 @@ export default function CompanionshipDetailsPage({ googleBookingUrl, content, on
               </div>
               <div>
                 <ul className={styles.reasons}>{[1, 2, 3, 4].map((reason) => <li key={reason}><Check size={20} aria-hidden="true" /><span>{copy(`option${number}Reason${reason}`)}</span></li>)}</ul>
-                <a href="#consultation" className={styles.button} aria-label={onEditCopy ? undefined : `${content.copy.bookNowLabel}: ${content.copy[`option${number}Title`]}`}>{copy("bookNowLabel", { maxLength: 30 })}</a>
+                <a href="#consultation" className={styles.button} aria-label={onEditCopy ? undefined : `${content.copy.optionButtonLabel}: ${content.copy[`option${number}Title`]}`}>{copy("optionButtonLabel", { maxLength: 30 })}</a>
               </div>
             </div>
           </article>
