@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createConsultation, questionPrefix } from "@/services/service-consultations.service";
 import styles from "./ContactPage.module.css";
 
 type ContactFormProps = {
@@ -13,7 +14,15 @@ type ContactFormProps = {
 };
 
 export default function ContactForm({ email, enabled = true, openingSoonLabel, openingSoonTitle, openingSoonDescription, onEdit }: ContactFormProps) {
-  const [notice, setNotice] = useState("");
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  // Set at once, unlike state, so a fast double-click cannot send the message twice.
+  const sending = useRef(false);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => { if (sent) successRef.current?.focus(); }, [sent]);
+
   const available = enabled && Boolean(email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
   const editable = (field: "openingSoonLabel" | "openingSoonTitle" | "openingSoonDescription") => ({
     contentEditable: Boolean(onEdit),
@@ -38,25 +47,43 @@ export default function ContactForm({ email, enabled = true, openingSoonLabel, o
     );
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!available || !email) return;
+    // The admin editor shows this same form, so it must never send from there.
+    if (onEdit || sending.current) return;
+    sending.current = true;
 
     const fields = new FormData(event.currentTarget);
-    const body = [
-      `Name: ${fields.get("name")}`,
-      `Email: ${fields.get("email")}`,
-      `Phone: ${fields.get("phone") || "Not provided"}`,
-      `Topic: ${fields.get("topic")}`,
-      "",
-      String(fields.get("message")),
-    ].join("\n");
+    const value = (name: string) => String(fields.get(name) || "");
+    setBusy(true);
+    setFailed(false);
+    try {
+      await createConsultation({
+        type: "COMPANIONSHIP",
+        name: value("name"),
+        email: value("email"),
+        phone: value("phone"),
+        notes: `${questionPrefix.contact}Subject: ${value("topic")}\n\n${value("message")}`,
+        website: value("website"),
+      });
+      setSent(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      sending.current = false;
+      setBusy(false);
+    }
+  }
 
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
-      "Cornerstone Social Circle enquiry",
-    )}&body=${encodeURIComponent(body)}`;
-    setNotice(
-      "Your email app will open with your enquiry. Send it there to complete your message.",
+  if (sent) {
+    return (
+      <div ref={successRef} className={`${styles.form} ${styles.sent}`} role="status" tabIndex={-1}>
+        <div>
+          <h2>Thank you</h2>
+          <p>We&apos;ve received your message and we&apos;ll get back to you by email.</p>
+        </div>
+        <button type="button" onClick={() => setSent(false)}>Send another message</button>
+      </div>
     );
   }
 
@@ -64,22 +91,22 @@ export default function ContactForm({ email, enabled = true, openingSoonLabel, o
     <form className={styles.form} onSubmit={submit} aria-label="Contact enquiry">
       <label>
         <span>Your name</span>
-        <input name="name" autoComplete="name" required maxLength={120} disabled={!available} />
+        <input name="name" autoComplete="name" required maxLength={120} />
       </label>
 
       <label>
         <span>Email address</span>
-        <input name="email" type="email" autoComplete="email" required maxLength={180} disabled={!available} />
+        <input name="email" type="email" autoComplete="email" required maxLength={180} />
       </label>
 
       <label>
         <span>Phone (optional)</span>
-        <input name="phone" type="tel" autoComplete="tel" maxLength={40} disabled={!available} />
+        <input name="phone" type="tel" autoComplete="tel" maxLength={40} />
       </label>
 
       <label>
         <span>Subject of inquiry</span>
-        <select name="topic" defaultValue="" required disabled={!available}>
+        <select name="topic" defaultValue="" required>
           <option value="" disabled>Select a subject</option>
           <option>Events and membership</option>
           <option>Senior companionship</option>
@@ -90,19 +117,21 @@ export default function ContactForm({ email, enabled = true, openingSoonLabel, o
 
       <label>
         <span>How can we help?</span>
-        <textarea name="message" rows={4} required maxLength={3000} disabled={!available} />
+        <textarea name="message" rows={4} required maxLength={2900} />
       </label>
 
-      <button type="submit" disabled={!available}>
-        {available ? "Open email draft" : "Enquiries opening soon"}
-      </button>
+      <label className={styles.honeypot} aria-hidden="true">
+        Website
+        <input name="website" autoComplete="off" tabIndex={-1} />
+      </label>
 
-      <p className={styles.formNotice} role="status">
-        {notice ||
-          (!available
-            ? "Online enquiries are not available yet. Please check back soon."
-            : "")}
-      </p>
+      <button type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
+
+      {failed && (
+        <p className={styles.formError} role="alert">
+          We couldn&apos;t send your message. Please try again, or email us directly below.
+        </p>
+      )}
 
       <p className={styles.directEmail}>
         Prefer to email us directly? <a href={`mailto:${email}`}>{email}</a>

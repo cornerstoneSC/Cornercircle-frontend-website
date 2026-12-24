@@ -79,7 +79,7 @@ export default function ContactPage({ enquiryEmail, content = defaultContactCont
             onEdit={onEdit}
           /></div>
           <p className={styles.responseNote}>
-            <strong>01</strong><span>{enquiriesAvailable ? "Open your email draft" : "Email us directly"}</span><i />
+            <strong>01</strong><span>{enquiriesAvailable ? "Send your message" : "Email us directly"}</span><i />
             <strong>02</strong><span>We&apos;ll be in touch</span>
           </p>
         </div>
