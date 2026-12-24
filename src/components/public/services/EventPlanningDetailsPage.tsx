@@ -1,66 +1,67 @@
 "use client";
 
-import { useState, type KeyboardEvent, type ReactNode } from "react";
-import ConsultationSection from "./ConsultationSection";
-import EventPlanningHero from "./EventPlanningHero";
+import type { ReactNode } from "react";
+import { Check } from "lucide-react";
 import type { CurrentServicesContent } from "@/lib/services-content";
-import styles from "./CombinedServicesPage.module.css";
-import optionStyles from "./ServiceOptions.module.css";
+import ConsultationLink from "./ConsultationLink";
 import EditableText from "./EditableText";
+import OptionPicker, { type CopyRenderer } from "./OptionPicker";
+import QuestionForm from "./QuestionForm";
+import styles from "./CompanionshipDetailsPage.module.css";
 
-export default function EventPlanningDetailsPage({ googleBookingUrl, content, onEditCopy, heroPhotoControl }: { googleBookingUrl?: string; content: CurrentServicesContent; onEdit?: (field: string, value: string) => void; onEditCopy?: (field: string, value: string) => void; heroPhotoControl?: ReactNode }) {
-  const [selectedOption, setSelectedOption] = useState(1);
-  function selectOptionFromKeyboard(event: KeyboardEvent<HTMLButtonElement>, current: number) {
-    const next = event.key === "ArrowDown" || event.key === "ArrowRight" ? current % 4 + 1
-      : event.key === "ArrowUp" || event.key === "ArrowLeft" ? (current + 2) % 4 + 1
-      : event.key === "Home" ? 1
-      : event.key === "End" ? 4
-      : null;
-    if (!next) return;
-    event.preventDefault();
-    setSelectedOption(next);
-    document.getElementById(`event-planning-tab-${next}`)?.focus();
-  }
-  const copy = (field: string, options?: { multiline?: boolean; maxLength?: number }) => onEditCopy
-    ? <EditableText value={content.copy[field]} label={field} onChange={(next) => onEditCopy(field, next)} {...options}/>
-    : content.copy[field];
+const optionNumbers = [1, 2, 3, 4] as const;
+type OptionNumber = (typeof optionNumbers)[number];
+
+type EventPlanningDetailsPageProps = {
+  googleBookingUrl?: string;
+  content: CurrentServicesContent;
+  onEdit?: (field: string, value: string) => void;
+  onEditCopy?: (field: string, value: string) => void;
+  optionPhotoControl?: (number: OptionNumber) => ReactNode;
+};
+
+/** Keeps phrases such as "30-minute" from breaking across two lines. */
+const keepTogether = (text: string) => text.replace(/(\d)-(?=\w)/g, "$1‑");
+
+export default function EventPlanningDetailsPage({ googleBookingUrl, content, onEdit, onEditCopy, optionPhotoControl }: EventPlanningDetailsPageProps) {
+  const long = { multiline: true, maxLength: 700 };
+  const copy: CopyRenderer = (field, options) => onEditCopy
+    ? <EditableText value={content.copy[field]} label={field} onChange={(next) => onEditCopy(field, next)} {...options} />
+    : keepTogether(content.copy[field]);
+  const consultation = content.eventPlanning.primaryCta;
+
   return <div className={styles.page}>
-    <EventPlanningHero imageSrc={content.images.eventPlanningHero} photoControl={heroPhotoControl}/>
+    <section className={styles.hero} aria-labelledby="event-planning-title">
+      <div className={styles.inner}><h1 id="event-planning-title">Event Planning</h1></div>
+    </section>
 
-    <section id="experiences-heading" className={optionStyles.options} aria-label="Event planning options">
-      <nav className={optionStyles.servicesMenu} aria-label="Event planning options">
-        <h2>Event planning options</h2>
-        <ul role="tablist">{[1, 2, 3, 4].map((number) => <li key={number} role="presentation">
-          <button type="button" role="tab" id={`event-planning-tab-${number}`} aria-controls={`event-planning-option-${number}`} aria-selected={selectedOption === number} tabIndex={selectedOption === number ? 0 : -1} className={selectedOption === number ? optionStyles.activeService : undefined} onClick={() => setSelectedOption(number)} onKeyDown={(event) => selectOptionFromKeyboard(event, number)}>
-            <span>{content.copy[`experience${number}Title`]}</span><span aria-hidden="true">›</span>
-          </button>
-        </li>)}</ul>
-      </nav>
-      <div className={optionStyles.optionsContent}>
-        <div className={optionStyles.optionList}>
-          <article id={`event-planning-option-${selectedOption}`} role="tabpanel" aria-labelledby={`event-planning-tab-${selectedOption}`}>
-            <p className={optionStyles.optionEyebrow}>{content.copy[`experience${selectedOption}Title`]}</p>
-            <p className={optionStyles.optionIntro}>{copy(`experience${selectedOption}Text`, { multiline: true })}</p>
-            <p className={optionStyles.optionDescription}>{copy(`experience${selectedOption}Description`, { multiline: true })}</p>
-            <div className={optionStyles.reasons}>
-              <h3>Why choose us</h3>
-              <ul>{[1,2,3,4].map((number) => <li key={number}><span aria-hidden="true" />{copy(`experience${selectedOption}Reason${number}`)}</li>)}</ul>
-            </div>
-            <div className={optionStyles.optionActions}>
-              <a className={optionStyles.optionPrimary} href="#event-consultation">Book a Free Consultation</a>
-            </div>
-          </article>
+    <OptionPicker heading="Event planning options" numbers={optionNumbers} copyPrefix="experience" imagePrefix="eventOption" content={content} copy={copy} editing={!!onEditCopy} photoControl={optionPhotoControl} />
+
+    <section className={styles.audience} aria-labelledby="event-process-heading">
+      <div className={`${styles.inner} ${styles.process}`}>
+        <h2 id="event-process-heading">{copy("eventProcessTitle")}</h2>
+        <ol>{[1, 2, 3, 4].map((number) => <li key={number}>
+          <span aria-hidden="true">{number}</span>
+          <h3>{copy(`eventProcess${number}Title`)}</h3>
+          <p>{copy(`eventProcess${number}Text`, long)}</p>
+        </li>)}</ol>
+        <div className={styles.price}>
+          <ConsultationLink googleBookingUrl={googleBookingUrl}>{onEdit ? <EditableText value={consultation} label="Event planning primaryCta" onChange={(next) => onEdit("primaryCta", next)} maxLength={100} /> : keepTogether(consultation)}</ConsultationLink>
         </div>
       </div>
     </section>
 
-    <section id="process" className={styles.process} aria-labelledby="event-process-heading">
-      <p className={styles.eyebrow}>{copy("eventProcessEyebrow")}</p><h2 id="event-process-heading">{copy("eventProcessTitle")}</h2>
-      <div className={styles.eventFlow}>
-        {[1,2,3,4].map(number=><article key={number}><b>{number}</b><h3>{copy(`eventProcess${number}Title`)}</h3><p>{copy(`eventProcess${number}Text`, { multiline: true })}</p></article>)}
+    <section className={styles.booking} aria-labelledby="event-consultation-heading">
+      <div className={`${styles.inner} ${styles.columns}`}>
+        <div className={styles.boundary}>
+          <h2 id="event-consultation-heading">{copy("eventConsultTitle")}</h2>
+          <p>{copy("eventConsultDescription", long)}</p>
+          <ul className={styles.reasons}>{[1, 2, 3].map((number) => <li key={number}><Check size={20} aria-hidden="true" /><span><strong>{copy(`eventConsultItem${number}Title`)}</strong><br />{copy(`eventConsultItem${number}Text`, long)}</span></li>)}</ul>
+        </div>
+        <div id="consultation" className={styles.form}>
+          <QuestionForm type="event" title={content.copy.optionButtonLabel} note={copy("bookingFormNote", long)} />
+        </div>
       </div>
     </section>
-
-    <ConsultationSection googleBookingUrl={googleBookingUrl} variant="event" id="event-consultation" editableCopy={content.copy} onEditCopy={onEditCopy}/>
   </div>;
 }

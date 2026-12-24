@@ -3,12 +3,12 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { MailCheck } from "lucide-react";
 import { questionPrefix } from "@/services/service-consultations.service";
-import useConsultationRequest from "./useConsultationRequest";
+import useConsultationRequest, { type ServiceType } from "./useConsultationRequest";
 import styles from "./ServicesPage.module.css";
 
 /** Sends a visitor's question to the admin Consultations list, marked as a question. */
-export default function QuestionForm({ title, note }: { title: ReactNode; note: ReactNode }) {
-  const { submitted, setSubmitted, busy, error, submit } = useConsultationRequest("companionship", questionPrefix);
+export default function QuestionForm({ type = "companionship", title, note }: { type?: ServiceType; title: ReactNode; note: ReactNode }) {
+  const { submitted, setSubmitted, busy, error, submit } = useConsultationRequest(type, questionPrefix[type]);
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { if (submitted) successRef.current?.focus(); }, [submitted]);
@@ -27,6 +27,7 @@ export default function QuestionForm({ title, note }: { title: ReactNode; note: 
       <label className={styles.field}><span>Phone number</span><input name="phone" type="tel" autoComplete="tel" inputMode="tel" required maxLength={40} /></label>
     </div>
     <label className={styles.field}><span>Email address</span><input name="email" type="email" autoComplete="email" required maxLength={180} /></label>
+    {type === "event" && <label className={styles.field}><span>Retirement home or organization</span><input name="organization" autoComplete="organization" required maxLength={180} /></label>}
     <label className={styles.field}><span>Your question</span><textarea name="notes" rows={4} required maxLength={2900} /></label>
     <label className={styles.honeypot} aria-hidden="true">Website<input name="website" autoComplete="off" tabIndex={-1} /></label>
     {error && <p className={styles.error} role="alert">{error}</p>}

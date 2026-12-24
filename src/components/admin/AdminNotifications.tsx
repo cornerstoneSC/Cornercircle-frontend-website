@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { getAdminDashboard, type AttentionItem } from "@/services/admin-dashboard.service";
-import { listConsultations, questionPrefix } from "@/services/service-consultations.service";
+import { isQuestion, listConsultations } from "@/services/service-consultations.service";
 import { usePathname } from "next/navigation";
 
 type AdminNotification = Pick<AttentionItem, "id" | "affectedCount" | "title" | "description" | "href">;
@@ -22,7 +22,7 @@ async function consultationItems(): Promise<AdminNotification[]> {
   const href = "/admin/service-consultations";
   try {
     const waiting = (await listConsultations()).filter((item) => item.status === "REQUESTED");
-    const questions = waiting.filter((item) => item.clientNotes?.startsWith(questionPrefix.trim()));
+    const questions = waiting.filter(isQuestion);
     const requests = waiting.filter((item) => !questions.includes(item));
     const item = (id: string, name: string, items: typeof waiting): AdminNotification[] => items.length === 0 ? [] : [{
       id, href, affectedCount: items.length,

@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import { useState, type MouseEvent, type ReactNode } from "react";
-import { flushSync } from "react-dom";
-import { Check, ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { Check } from "lucide-react";
 import type { CurrentServicesContent } from "@/lib/services-content";
+import ConsultationLink from "./ConsultationLink";
 import EditableText from "./EditableText";
+import OptionPicker, { type CopyRenderer } from "./OptionPicker";
 import QuestionForm from "./QuestionForm";
-import { isGoogleBookingUrl } from "./useConsultationRequest";
 import styles from "./CompanionshipDetailsPage.module.css";
 
 const optionNumbers = [1, 2, 3, 4, 5, 6] as const;
@@ -27,60 +26,22 @@ type CompanionshipDetailsPageProps = {
 const keepTogether = (text: string) => text.replace(/(\d)-(?=\w)/g, "$1‑");
 
 export default function CompanionshipDetailsPage({ googleBookingUrl, content, onEdit, onEditAudience, onEditCopy, optionPhotoControl }: CompanionshipDetailsPageProps) {
-  const [selected, setSelected] = useState<OptionNumber>(1);
-  const { companionship, images } = content;
-  const opensGoogle = !onEdit && isGoogleBookingUrl(googleBookingUrl);
+  const { companionship } = content;
   const long = { multiline: true, maxLength: 700 };
 
-  const copy = (field: string, options?: { multiline?: boolean; maxLength?: number }) => onEditCopy
+  const copy: CopyRenderer = (field, options) => onEditCopy
     ? <EditableText value={content.copy[field]} label={field} onChange={(next) => onEditCopy(field, next)} {...options} />
     : keepTogether(content.copy[field]);
   const detail = (field: CompanionshipField, options: { multiline?: boolean; maxLength?: number } = { maxLength: 100 }) => onEdit
     ? <EditableText value={companionship[field]} label={`Companionship ${field}`} onChange={(next) => onEdit(field, next)} {...options} />
     : keepTogether(companionship[field]);
 
-  function choose(number: OptionNumber, event: MouseEvent<HTMLButtonElement>) {
-    // On phones the open option sits inside the list, so closing it would move the tapped name off screen.
-    const button = event.currentTarget;
-    const before = button.getBoundingClientRect().top;
-    flushSync(() => setSelected(number));
-    window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
-  }
-
   return <div className={styles.page}>
     <section className={styles.hero} aria-labelledby="companionship-title">
       <div className={styles.inner}><h1 id="companionship-title">Personal Companionship</h1></div>
     </section>
 
-    <section id="options" className={`${styles.inner} ${styles.options}`} aria-labelledby="options-heading">
-      <h2 id="options-heading">{copy("companionshipOptionsEyebrow", { maxLength: 80 })}</h2>
-      {optionNumbers.map((number) => {
-        const open = selected === number;
-        const image = images[`companionshipOption${number}`];
-        return <div key={number} className={styles.option}>
-          <button type="button" aria-expanded={open} aria-controls={`companionship-option-${number}`} onClick={(event) => choose(number, event)}>
-            {content.copy[`option${number}Title`]}<ChevronRight size={24} aria-hidden="true" />
-          </button>
-          <article id={`companionship-option-${number}`} hidden={!open}>
-            {(image || optionPhotoControl) && <div className={styles.optionPhoto}>
-              {image ? <Image src={image} alt="" fill sizes="(max-width: 900px) 100vw, 770px" unoptimized={image.startsWith("blob:")} /> : <p>No picture yet. Visitors see only the text.</p>}
-              {optionPhotoControl?.(number)}
-            </div>}
-            <div className={styles.optionText}>
-              <div>
-                <h3>{copy(`option${number}Title`, { maxLength: 60 })}</h3>
-                <p className={styles.summary}>{copy(`option${number}Text`, long)}</p>
-                <p>{copy(`option${number}Description`, { multiline: true })}</p>
-              </div>
-              <div>
-                <ul className={styles.reasons}>{[1, 2, 3, 4].map((reason) => <li key={reason}><Check size={20} aria-hidden="true" /><span>{copy(`option${number}Reason${reason}`)}</span></li>)}</ul>
-                <a href="#consultation" className={styles.button} aria-label={onEditCopy ? undefined : `${content.copy.optionButtonLabel}: ${content.copy[`option${number}Title`]}`}>{copy("optionButtonLabel", { maxLength: 30 })}</a>
-              </div>
-            </div>
-          </article>
-        </div>;
-      })}
-    </section>
+    <OptionPicker heading={copy("companionshipOptionsEyebrow", { maxLength: 80 })} numbers={optionNumbers} copyPrefix="option" imagePrefix="companionshipOption" content={content} copy={copy} editing={!!onEditCopy} photoControl={optionPhotoControl} />
 
     <section className={styles.audience} aria-labelledby="audience-heading">
       <div className={`${styles.inner} ${styles.columns}`}>
@@ -92,7 +53,7 @@ export default function CompanionshipDetailsPage({ googleBookingUrl, content, on
           <p className={styles.rate}>{detail("hourlyRate")} <span>/ hour</span></p>
           <p className={styles.lead}>{detail("minimum")}. {detail("startingTotal")}.</p>
           <p>{copy("pricingNote", long)}</p>
-          <a href={opensGoogle ? googleBookingUrl : "#consultation"} {...(opensGoogle && { target: "_blank", rel: "noreferrer" })} className={styles.button}><span>{detail("primaryCta")}{opensGoogle && <span className="sr-only"> (opens in a new tab)</span>}</span></a>
+          <ConsultationLink googleBookingUrl={googleBookingUrl}>{detail("primaryCta")}</ConsultationLink>
         </div>
       </div>
     </section>
