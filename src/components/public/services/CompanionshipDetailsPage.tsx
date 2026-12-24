@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check, X } from "lucide-react";
 import type { CurrentServicesContent } from "@/lib/services-content";
 import ConsultationLink from "./ConsultationLink";
 import EditableText from "./EditableText";
@@ -62,8 +62,8 @@ export default function CompanionshipDetailsPage({ googleBookingUrl, content, on
       <div className={`${styles.inner} ${styles.columns}`}>
         <div className={styles.boundary}>
           <h2 id="boundary-heading">{copy("boundaryTitle")}</h2>
-          <p>{copy("boundaryText", long)}</p>
-          <p>{copy("boundaryFocus", long)}</p>
+          <p>{copy("boundaryIntro", long)}</p>
+          <ul className={styles.reasons}>{[1, 2].map((number) => <li key={number}>{number === 1 ? <Check size={20} aria-hidden="true" /> : <X size={20} aria-hidden="true" />}<span><strong>{copy(`boundaryItem${number}Title`)}</strong><br />{copy(`boundaryItem${number}Text`, long)}</span></li>)}</ul>
         </div>
         <div id="consultation" className={styles.form}>
           <QuestionForm title={copy("companionshipConsultTitle", { maxLength: 80 })} note={copy("bookingFormNote", long)} />
