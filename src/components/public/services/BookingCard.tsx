@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CalendarCheck, ExternalLink } from "lucide-react";
-import { CHOOSE_SERVICE_EVENT } from "./AskAboutLink";
-import useConsultationRequest, { isGoogleBookingUrl, localToday, type ServiceType } from "./useConsultationRequest";
+import useConsultationRequest, { isGoogleBookingUrl, localToday } from "./useConsultationRequest";
 import styles from "./ServicesPage.module.css";
 
 export default function BookingCard({ googleBookingUrl, title, note }: { googleBookingUrl?: string; title: ReactNode; note: ReactNode }) {
@@ -13,14 +12,6 @@ export default function BookingCard({ googleBookingUrl, title, note }: { googleB
   const hasCalendar = isGoogleBookingUrl(googleBookingUrl);
 
   useEffect(() => { if (submitted) successRef.current?.focus(); }, [submitted]);
-  useEffect(() => {
-    const choose = (event: Event) => {
-      setType((event as CustomEvent<ServiceType>).detail);
-      setSubmitted(false);
-    };
-    window.addEventListener(CHOOSE_SERVICE_EVENT, choose);
-    return () => window.removeEventListener(CHOOSE_SERVICE_EVENT, choose);
-  }, [setType, setSubmitted]);
 
   if (submitted) return <div ref={successRef} className={`${styles.card} ${styles.success}`} role="status" tabIndex={-1}>
     <CalendarCheck aria-hidden="true" />
