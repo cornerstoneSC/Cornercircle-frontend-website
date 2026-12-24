@@ -40,7 +40,7 @@ export default function CombinedServicesPage({ googleBookingUrl, content, onEdit
     <div className={styles.doors}>
       {services.map(({ key, image, alt, href }) => <article key={key} className={styles.door}>
         <div className={styles.photo}>
-          <Image src={content.images[image]} alt={alt} fill loading="eager" sizes="(max-width: 760px) 100vw, 50vw" unoptimized={content.images[image].startsWith("blob:")} />
+          <Image src={content.images[image]} alt={alt} fill loading="eager" sizes="(max-width: 760px) 100vw, (max-width: 1136px) 50vw, 500px" unoptimized={content.images[image].startsWith("blob:")} />
           {photoControls?.[image]}
         </div>
         <div className={styles.doorText}>
