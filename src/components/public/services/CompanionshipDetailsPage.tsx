@@ -5,8 +5,9 @@ import { useState, type MouseEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Check, ChevronRight } from "lucide-react";
 import type { CurrentServicesContent } from "@/lib/services-content";
-import BookingCard from "./BookingCard";
 import EditableText from "./EditableText";
+import QuestionForm from "./QuestionForm";
+import { isGoogleBookingUrl } from "./useConsultationRequest";
 import styles from "./CompanionshipDetailsPage.module.css";
 
 const optionNumbers = [1, 2, 3, 4, 5, 6] as const;
@@ -28,6 +29,7 @@ const keepTogether = (text: string) => text.replace(/(\d)-(?=\w)/g, "$1‑");
 export default function CompanionshipDetailsPage({ googleBookingUrl, content, onEdit, onEditAudience, onEditCopy, optionPhotoControl }: CompanionshipDetailsPageProps) {
   const [selected, setSelected] = useState<OptionNumber>(1);
   const { companionship, images } = content;
+  const opensGoogle = !onEdit && isGoogleBookingUrl(googleBookingUrl);
   const long = { multiline: true, maxLength: 700 };
 
   const copy = (field: string, options?: { multiline?: boolean; maxLength?: number }) => onEditCopy
@@ -90,7 +92,7 @@ export default function CompanionshipDetailsPage({ googleBookingUrl, content, on
           <p className={styles.rate}>{detail("hourlyRate")} <span>/ hour</span></p>
           <p className={styles.lead}>{detail("minimum")}. {detail("startingTotal")}.</p>
           <p>{copy("pricingNote", long)}</p>
-          <a href="#consultation" className={styles.button}>{detail("primaryCta")}</a>
+          <a href={opensGoogle ? googleBookingUrl : "#consultation"} {...(opensGoogle && { target: "_blank", rel: "noreferrer" })} className={styles.button}><span>{detail("primaryCta")}{opensGoogle && <span className="sr-only"> (opens in a new tab)</span>}</span></a>
         </div>
       </div>
     </section>
@@ -103,7 +105,7 @@ export default function CompanionshipDetailsPage({ googleBookingUrl, content, on
           <p>{copy("boundaryFocus", long)}</p>
         </div>
         <div id="consultation" className={styles.form}>
-          <BookingCard companionshipOnly googleBookingUrl={googleBookingUrl} title={copy("companionshipConsultTitle", { maxLength: 80 })} note={copy("bookingFormNote", long)} />
+          <QuestionForm title={copy("companionshipConsultTitle", { maxLength: 80 })} note={copy("bookingFormNote", long)} />
         </div>
       </div>
     </section>

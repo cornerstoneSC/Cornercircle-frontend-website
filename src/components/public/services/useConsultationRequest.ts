@@ -15,7 +15,7 @@ export function localToday() {
 }
 
 /** Shared submit behaviour for every consultation form on the Services pages. */
-export default function useConsultationRequest(initialType: ServiceType) {
+export default function useConsultationRequest(initialType: ServiceType, notesPrefix = "") {
   const [type, setType] = useState<ServiceType>(initialType);
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -36,7 +36,7 @@ export default function useConsultationRequest(initialType: ServiceType) {
         organization: value("organization"),
         preferredDate: value("preferredDate") || undefined,
         preferredTime: value("preferredTime"),
-        notes: value("notes"),
+        notes: value("notes") && notesPrefix + value("notes"),
         website: value("website"),
       });
       setSubmitted(true);
