@@ -16,10 +16,6 @@ const navigationLinks = [
     href: "/events",
   },
   {
-    label: "Services",
-    href: "/services",
-  },
-  {
     label: "Contact",
     href: "/contact",
   },
@@ -27,6 +23,8 @@ const navigationLinks = [
 
 export default function PublicHeader({ servicesEnabled = false }: { servicesEnabled?: boolean }) {
   const pathname = usePathname();
+  // Until Services is public, this button leads to the events instead.
+  const secondButton = servicesEnabled ? { label: "Our Services", href: "/services" } : { label: "Browse Events", href: "/events" };
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const mobileMenu = useRef<HTMLDivElement>(null);
@@ -102,11 +100,11 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
           className="ml-auto hidden items-center gap-6 xl:gap-9 lg:flex"
           aria-label="Main navigation"
         >
-          {navigationLinks.filter((link) => servicesEnabled || link.href !== "/services").map((link) => {
+          {navigationLinks.map((link) => {
             const active = isActiveLink(link.href);
 
             return (
-              <SiteLink
+              <Link
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
@@ -121,7 +119,7 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
-              </SiteLink>
+              </Link>
             );
           })}
         </nav>
@@ -135,12 +133,12 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
             Become a Member
           </Link>
 
-          <Link
-            href="/events"
+          <SiteLink
+            href={secondButton.href}
             className="inline-flex min-h-11 items-center rounded-[5px] border border-[#312927] px-5 text-sm font-semibold text-[#312927] transition hover:bg-[#312927] hover:text-white"
           >
-            Browse Events
-          </Link>
+            {secondButton.label}
+          </SiteLink>
         </div>
 
         {/* Mobile menu button */}
@@ -178,11 +176,11 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
             <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#657260]">
               Navigation
             </p>
-            {navigationLinks.filter((link) => servicesEnabled || link.href !== "/services").map((link) => {
+            {navigationLinks.map((link) => {
               const active = isActiveLink(link.href);
 
               return (
-                <SiteLink
+                <Link
                   key={link.href}
                   href={link.href}
                   onClick={closeMobileMenu}
@@ -193,7 +191,7 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
                 >
                   <span>{link.label}</span>
                   <span className="text-2xl font-normal text-[#b88935]" aria-hidden="true">↗</span>
-                </SiteLink>
+                </Link>
               );
             })}
 
@@ -206,13 +204,13 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
                 Become a Member
               </Link>
 
-              <Link
-                href="/events"
+              <SiteLink
+                href={secondButton.href}
                 onClick={closeMobileMenu}
                 className="inline-flex min-h-14 items-center justify-center border border-[#312927] px-5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#312927] transition hover:bg-[#312927] hover:text-white"
               >
-                Browse Events <span className="ml-3" aria-hidden="true">→</span>
-              </Link>
+                {secondButton.label} <span className="ml-3" aria-hidden="true">→</span>
+              </SiteLink>
             </div>
             <a
               href="https://www.instagram.com/cornerstonesocialcircle/"
