@@ -50,7 +50,7 @@ export type CurrentServicesContent = {
 export const defaultServicesCopy: Record<string, string> = {
   bookingHeroTitle: "It starts with a friendly conversation", bookingHeroText: "Personalized companionship and thoughtfully planned events across the South Bay and Peninsula. Your first 30‑minute consultation is free.",
   bookingFormTitle: "Book your free consultation", bookingFormNote: "No payment is required today. Please don’t include sensitive medical information.",
-  compareTitle: "Two services, side by side", exploreLabel: "Explore",
+  comparisonTitle: "Two services, side by side", exploreLabel: "Explore",
   companionshipSummaryFor: "Older adults, families arranging company for a loved one, and retirement-home residents", companionshipSummaryIncludes: "Friendly visits, errands and shopping, outings, shared meals, regular check-ins, family support", companionshipSummaryNext: "We confirm it’s a good fit, then you choose your dates",
   eventSummaryFor: "Retirement homes, senior communities, families, and local groups", eventSummaryIncludes: "Celebrations, creative programs, social experiences, community outings", eventSummaryPrice: "Custom proposal with clear pricing", eventSummaryNext: "Approve the written plan and secure your date with a deposit",
   questionsTitle: "Good questions to ask before you call", questionsIntro: "If yours isn’t here, bring it to the consultation.",

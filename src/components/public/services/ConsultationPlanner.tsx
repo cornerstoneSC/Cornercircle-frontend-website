@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowRight, CalendarCheck, ExternalLink, UserRound, UsersRound } from "lucide-react";
-import useConsultationRequest, { isGoogleBookingUrl, localToday } from "./useConsultationRequest";
+import { isGoogleBookingUrl } from "./booking-url";
+import useConsultationRequest, { localToday } from "./useConsultationRequest";
 import styles from "./CombinedServicesPage.module.css";
 
 export default function ConsultationPlanner({ googleBookingUrl, initialType = "companionship" }: { googleBookingUrl?: string; initialType?: "companionship" | "event" }) {

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/public/layout/SiteLink";
 import SectionIntroduction from "./SectionIntroduction";
 import { ArrowRight } from "lucide-react";
 import styles from "./AboutHomeSection.module.css";
@@ -57,7 +57,7 @@ export default function AboutHomeSection({ imageUrl, photoControls, story = defa
               <li key={index}><span>{onEdit ? <EditableText value={service} label={`service ${index + 1}`} onChange={(value) => onEdit(`servicesPreview.services.${index}`, value)} /> : service}</span><ArrowRight size={17} aria-hidden="true" /></li>
             ))}
           </ul>
-          {onEdit ? <span className={`${styles.button} ${styles.serviceButton}`}><EditableText value={servicesPreview.buttonLabel} label="services button label" onChange={(value) => onEdit("servicesPreview.buttonLabel", value)} /><ArrowRight size={18} aria-hidden="true" /></span> : <Link href={servicesEnabled ? servicesPreview.buttonLink : "/contact?topic=companionship"} className={`${styles.button} ${styles.serviceButton}`}>{servicesEnabled ? servicesPreview.buttonLabel : "Contact us"}<ArrowRight size={18} aria-hidden="true" /></Link>}
+          {onEdit ? <span className={`${styles.button} ${styles.serviceButton}`}><EditableText value={servicesPreview.buttonLabel} label="services button label" onChange={(value) => onEdit("servicesPreview.buttonLabel", value)} /><ArrowRight size={18} aria-hidden="true" /></span> : <SiteLink href={servicesEnabled ? servicesPreview.buttonLink : "/contact?topic=companionship"} className={`${styles.button} ${styles.serviceButton}`}>{servicesEnabled ? servicesPreview.buttonLabel : "Contact us"}<ArrowRight size={18} aria-hidden="true" /></SiteLink>}
         </aside>
       </div>
     </section>

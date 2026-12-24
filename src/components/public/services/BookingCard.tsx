@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CalendarCheck, ExternalLink } from "lucide-react";
-import useConsultationRequest, { isGoogleBookingUrl, localToday } from "./useConsultationRequest";
+import { isGoogleBookingUrl } from "./booking-url";
+import useConsultationRequest, { localToday } from "./useConsultationRequest";
 import styles from "./ServicesPage.module.css";
 
 export default function BookingCard({ googleBookingUrl, title, note }: { googleBookingUrl?: string; title: ReactNode; note: ReactNode }) {

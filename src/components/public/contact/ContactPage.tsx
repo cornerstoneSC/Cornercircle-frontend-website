@@ -1,7 +1,7 @@
 import { ArrowRight, CalendarDays, UsersRound } from "lucide-react";
 import type { SVGProps } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/public/layout/SiteLink";
 import ContactForm from "./ContactForm";
 import styles from "./ContactPage.module.css";
 import { defaultContactContent, type ContactContent } from "@/lib/contact-content";
@@ -102,9 +102,9 @@ export default function ContactPage({ enquiryEmail, content = defaultContactCont
               {content}
             </a>
           ) : (
-            <Link key={href} href={href} className={styles.shortcut}>
+            <SiteLink key={href} href={href} className={styles.shortcut}>
               {content}
-            </Link>
+            </SiteLink>
           );
         })}
       </nav>

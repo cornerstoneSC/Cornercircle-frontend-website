@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import SiteLink from "./SiteLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -105,7 +106,7 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
             const active = isActiveLink(link.href);
 
             return (
-              <Link
+              <SiteLink
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
@@ -120,7 +121,7 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
-              </Link>
+              </SiteLink>
             );
           })}
         </nav>
@@ -181,7 +182,7 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
               const active = isActiveLink(link.href);
 
               return (
-                <Link
+                <SiteLink
                   key={link.href}
                   href={link.href}
                   onClick={closeMobileMenu}
@@ -192,7 +193,7 @@ export default function PublicHeader({ servicesEnabled = false }: { servicesEnab
                 >
                   <span>{link.label}</span>
                   <span className="text-2xl font-normal text-[#b88935]" aria-hidden="true">↗</span>
-                </Link>
+                </SiteLink>
               );
             })}
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import SiteLink from "./SiteLink";
 import { Great_Vibes } from "next/font/google";
 import styles from "./PublicFooter.module.css";
 
@@ -56,10 +57,10 @@ export default function PublicFooter({ servicesEnabled = false }: { servicesEnab
         </a>
         <nav className={styles.features} aria-label="Featured footer links">
           {featureLinks.map((link) => (
-            <Link href={link.href} key={link.href}>
+            <SiteLink href={link.href} key={link.href}>
               {link.label}
               <span aria-hidden="true">→</span>
-            </Link>
+            </SiteLink>
           ))}
         </nav>
       </div>
@@ -71,9 +72,9 @@ export default function PublicFooter({ servicesEnabled = false }: { servicesEnab
         <p>© {currentYear} Cornerstone Social Circle</p>
         <nav className={styles.utility} aria-label="Footer navigation">
           {footerLinks.filter((link) => servicesEnabled || link.href !== "/services").map((link) => (
-            <Link href={link.href} key={link.href}>
+            <SiteLink href={link.href} key={link.href}>
               {link.label}
-            </Link>
+            </SiteLink>
           ))}
         </nav>
         <div className={styles.credits}>

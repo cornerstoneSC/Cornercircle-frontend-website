@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { isGoogleBookingUrl } from "./useConsultationRequest";
+import { isGoogleBookingUrl } from "./booking-url";
 import styles from "./CompanionshipDetailsPage.module.css";
 
 /** Opens the Google booking page, or goes to the form on this page when no booking page is set. */

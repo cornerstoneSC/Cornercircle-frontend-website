@@ -5,10 +5,6 @@ import { createConsultation } from "@/services/service-consultations.service";
 
 export type ServiceType = "companionship" | "event";
 
-export function isGoogleBookingUrl(url?: string) {
-  return !!url && (url.startsWith("https://calendar.app.google/") || url.startsWith("https://calendar.google.com/"));
-}
-
 export function localToday() {
   const date = new Date();
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);

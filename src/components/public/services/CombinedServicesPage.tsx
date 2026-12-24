@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import type { CurrentServicesContent } from "@/lib/services-content";
-import BookingCard from "./BookingCard";
 import EditableText from "./EditableText";
-import styles from "./ServicesPage.module.css";
+import { isGoogleBookingUrl } from "./booking-url";
+import styles from "./ServicesHomePage.module.css";
 
 type CombinedServicesPageProps = {
   googleBookingUrl?: string;
@@ -14,71 +14,75 @@ type CombinedServicesPageProps = {
   photoControls?: Partial<Record<keyof CurrentServicesContent["images"], ReactNode>>;
 };
 
+const services = [
+  { key: "companionship", image: "companionshipCard", alt: "An older adult enjoying time with her companion", href: "/services/companionship" },
+  { key: "event", image: "eventCard", alt: "A thoughtfully arranged social gathering for older adults and their community", href: "/services/event-planning" },
+] as const;
+
 export default function CombinedServicesPage({ googleBookingUrl, content, onEditCopy, photoControls }: CombinedServicesPageProps) {
   const copy = (field: string, options?: { multiline?: boolean; maxLength?: number }) => onEditCopy
     ? <EditableText value={content.copy[field]} label={field} onChange={(next) => onEditCopy(field, next)} {...options} />
     : content.copy[field];
   const long = { multiline: true, maxLength: 700 };
   const { hourlyRate, minimum, startingTotal } = content.companionship;
+  const opensGoogle = isGoogleBookingUrl(googleBookingUrl);
 
-  const services = [
-    { key: "companionship", image: "companionshipCard", alt: "An older adult enjoying time with her companion", href: "/services/companionship", price: `${hourlyRate} an hour. ${minimum}. ${startingTotal}.` },
-    { key: "event", image: "eventCard", alt: "A thoughtfully arranged social gathering for older adults and their community", href: "/services/event-planning", price: copy("eventSummaryPrice", long) },
-  ] as const;
+  const rows: { label: string; cells: [ReactNode, ReactNode] }[] = [
+    { label: "For", cells: [copy("companionshipSummaryFor", long), copy("eventSummaryFor", long)] },
+    { label: "Includes", cells: [copy("companionshipSummaryIncludes", long), copy("eventSummaryIncludes", long)] },
+    { label: "Price", cells: [`${hourlyRate} an hour. ${minimum}. ${startingTotal}.`, copy("eventSummaryPrice", long)] },
+    { label: "Next step", cells: [copy("companionshipSummaryNext", long), copy("eventSummaryNext", long)] },
+  ];
 
   return <div className={styles.page}>
-    <section id="consultation" className={styles.hero} aria-labelledby="services-title">
-      <div className={styles.heroInner}>
-        <div className={styles.heroCopy}>
-          <h1 id="services-title">{copy("bookingHeroTitle", { maxLength: 120 })}</h1>
-          <p>{copy("bookingHeroText", long)}</p>
-          <div className={styles.heroPhoto}>
-            <Image src={content.images.mainHero} alt="Members of the Cornerstone Social Circle community enjoying time together" fill priority sizes="(max-width: 900px) 100vw, 45vw" unoptimized={content.images.mainHero.startsWith("blob:")} />
-            {photoControls?.mainHero}
-          </div>
+    <h1 className={styles.title}>{copy("servicesTitle", { maxLength: 120 })}</h1>
+
+    <div className={styles.doors}>
+      {services.map(({ key, image, alt, href }) => <article key={key} className={styles.door}>
+        <div className={styles.photo}>
+          <Image src={content.images[image]} alt={alt} fill loading="eager" sizes="(max-width: 760px) 100vw, 50vw" unoptimized={content.images[image].startsWith("blob:")} />
+          {photoControls?.[image]}
         </div>
-        <BookingCard googleBookingUrl={googleBookingUrl} title={copy("bookingFormTitle", { maxLength: 80 })} note={copy("bookingFormNote", long)} />
-      </div>
+        <div className={styles.doorText}>
+          <div className={styles.doorHead}>
+            <h2>{copy(`${key}CardTitle`)}</h2>
+            <Link href={href} className={styles.button} aria-label={content.copy[`${key}CardLink`]}>{copy("exploreLabel", { maxLength: 20 })} <ArrowRight size={20} aria-hidden="true" /></Link>
+          </div>
+          <p>{copy(`${key}CardDescription`, long)}</p>
+        </div>
+      </article>)}
+    </div>
+
+    <section className={`${styles.inner} ${styles.compare}`} aria-labelledby="compare-heading">
+      <h2 id="compare-heading">{copy("comparisonTitle", { maxLength: 120 })}</h2>
+      <table>
+        <thead><tr><td />{services.map(({ key }) => <th key={key} scope="col">{content.copy[`${key}CardTitle`]}</th>)}</tr></thead>
+        <tbody>{rows.map(({ label, cells }) => <tr key={label}>
+          <th scope="row">{label}</th>
+          {cells.map((cell, index) => <td key={services[index].key} data-service={content.copy[`${services[index].key}CardTitle`]}>{cell}</td>)}
+        </tr>)}</tbody>
+      </table>
     </section>
 
-    <section className={styles.services} aria-labelledby="compare-heading">
-      <h2 id="compare-heading">{copy("compareTitle", { maxLength: 120 })}</h2>
-      <div className={styles.serviceGrid}>
-        {services.map(({ key, image, alt, href, price }) => <article key={key} className={styles.service}>
-          <div className={styles.servicePhoto}>
-            <Image src={content.images[image]} alt={alt} fill sizes="(max-width: 900px) 100vw, 45vw" unoptimized={content.images[image].startsWith("blob:")} />
-            {photoControls?.[image]}
-          </div>
-          <div className={styles.serviceBody}>
-            <div className={styles.serviceHead}>
-              <h3>{copy(`${key}CardTitle`)}</h3>
-              <Link href={href} className={`${styles.explore} ${key === "companionship" ? styles.exploreLead : ""}`} aria-label={content.copy[`${key}CardLink`]}>{copy("exploreLabel", { maxLength: 20 })} <ArrowRight size={20} aria-hidden="true" /></Link>
-            </div>
-            <p>{copy(`${key}CardDescription`, long)}</p>
-            <dl>
-              <div><dt>For</dt><dd>{copy(`${key}SummaryFor`, long)}</dd></div>
-              <div><dt>Includes</dt><dd>{copy(`${key}SummaryIncludes`, long)}</dd></div>
-              <div><dt>Price</dt><dd>{price}</dd></div>
-              <div><dt>Next step</dt><dd>{copy(`${key}SummaryNext`, long)}</dd></div>
-            </dl>
-          </div>
-        </article>)}
-      </div>
-    </section>
-
-    <section className={styles.questions} aria-labelledby="questions-heading">
-      <div className={styles.questionsInner}>
+    <section id="questions" className={styles.questions} aria-labelledby="questions-heading">
+      <div className={`${styles.inner} ${styles.questionsInner}`}>
         <div>
           <h2 id="questions-heading">{copy("questionsTitle", { maxLength: 120 })}</h2>
           <p>{copy("questionsIntro", long)}</p>
         </div>
-        <div className={styles.questionList}>
+        <div>
           {([["question1", "boundaryText"], ["question2", "question2Answer"], ["question3", "question3Answer"], ["question4", "question4Answer"]] as const).map(([question, answer], index) => onEditCopy
             // Answers stay open in the admin editor so every line can be edited.
             ? <div key={question} className={styles.question}><h3>{copy(question, { maxLength: 160 })}</h3><p>{copy(answer, long)}</p></div>
             : <details key={question} className={styles.question} open={index === 0}><summary>{copy(question)}<ChevronDown size={22} aria-hidden="true" /></summary><p>{copy(answer)}</p></details>)}
         </div>
       </div>
+    </section>
+
+    <section className={styles.talk} aria-labelledby="talk-heading">
+      <h2 id="talk-heading">{copy("bookingHeroTitle", { maxLength: 120 })}</h2>
+      <p>{copy("bookingHeroText", long)}</p>
+      <a href={opensGoogle ? googleBookingUrl : "/services/companionship#consultation"} {...(opensGoogle && { target: "_blank", rel: "noreferrer" })} className={styles.button}><span>{copy("mainPrimaryCta", { maxLength: 100 })}{opensGoogle && <span className="sr-only"> (opens in a new tab)</span>}</span></a>
     </section>
   </div>;
 }
