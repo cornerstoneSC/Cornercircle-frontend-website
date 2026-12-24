@@ -6,7 +6,7 @@ import { CalendarCheck, ExternalLink } from "lucide-react";
 import useConsultationRequest, { isGoogleBookingUrl, localToday } from "./useConsultationRequest";
 import styles from "./ServicesPage.module.css";
 
-export default function BookingCard({ googleBookingUrl, title, note }: { googleBookingUrl?: string; title: ReactNode; note: ReactNode }) {
+export default function BookingCard({ googleBookingUrl, title, note, companionshipOnly = false }: { googleBookingUrl?: string; companionshipOnly?: boolean; title: ReactNode; note: ReactNode }) {
   const { type, setType, submitted, setSubmitted, busy, error, submit } = useConsultationRequest("companionship");
   const successRef = useRef<HTMLDivElement>(null);
   const hasCalendar = isGoogleBookingUrl(googleBookingUrl);
@@ -25,13 +25,13 @@ export default function BookingCard({ googleBookingUrl, title, note }: { googleB
 
   return <form className={styles.card} onSubmit={submit} aria-labelledby="booking-title">
     <h2 id="booking-title">{title}</h2>
-    <fieldset className={styles.choice}>
+    {!companionshipOnly && <fieldset className={styles.choice}>
       <legend>I’d like to talk about</legend>
       <div>
         <label><input type="radio" name="service-type" checked={type === "companionship"} onChange={() => setType("companionship")} />Companionship</label>
         <label><input type="radio" name="service-type" checked={type === "event"} onChange={() => setType("event")} />An event</label>
       </div>
-    </fieldset>
+    </fieldset>}
     <div className={styles.pair}>
       <label className={styles.field}><span>Name</span><input name="name" autoComplete="name" required maxLength={120} /></label>
       <label className={styles.field}><span>Email</span><input name="email" type="email" autoComplete="email" required maxLength={180} /></label>

@@ -1,75 +1,130 @@
 "use client";
 
-import { useState, type KeyboardEvent, type ReactNode } from "react";
-import { Check, ShieldCheck } from "lucide-react";
-import styles from "./CompanionshipDetailsPage.module.css";
-import optionStyles from "./ServiceOptions.module.css";
-import ConsultationSection from "./ConsultationSection";
-import CompanionshipHero from "./CompanionshipHero";
+import Image from "next/image";
+import { useState, type MouseEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { Check, ChevronRight } from "lucide-react";
 import type { CurrentServicesContent } from "@/lib/services-content";
+import BookingCard from "./BookingCard";
 import EditableText from "./EditableText";
+import styles from "./CompanionshipDetailsPage.module.css";
 
-export default function CompanionshipDetailsPage({ googleBookingUrl, content, onEdit, onEditAudience, onEditCopy, heroPhotoControl }: { googleBookingUrl?: string; content: CurrentServicesContent; onEdit?: (field: string, value: string) => void; onEditAudience?: (index: number, value: string) => void; onEditCopy?: (field: string, value: string) => void; heroPhotoControl?: ReactNode }) {
-  const [selectedOption, setSelectedOption] = useState(1);
-  function selectOptionFromKeyboard(event: KeyboardEvent<HTMLButtonElement>, current: number) {
-    const next = event.key === "ArrowDown" || event.key === "ArrowRight" ? current % 6 + 1
-      : event.key === "ArrowUp" || event.key === "ArrowLeft" ? (current + 4) % 6 + 1
-      : event.key === "Home" ? 1
-      : event.key === "End" ? 6
-      : null;
-    if (!next) return;
-    event.preventDefault();
-    setSelectedOption(next);
-    document.getElementById(`companionship-tab-${next}`)?.focus();
-  }
-  const editable = (field: "hourlyRate" | "minimum" | "startingTotal" | "primaryCta", value: string) => onEdit
-    ? <EditableText value={value} label={`Companionship ${field}`} onChange={(next) => onEdit(field, next)} maxLength={100}/>
-    : value;
+const optionNumbers = [1, 2, 3, 4, 5, 6] as const;
+type OptionNumber = (typeof optionNumbers)[number];
+type CompanionshipField = "description" | "hourlyRate" | "minimum" | "startingTotal" | "primaryCta";
+
+type CompanionshipDetailsPageProps = {
+  googleBookingUrl?: string;
+  content: CurrentServicesContent;
+  onEdit?: (field: string, value: string) => void;
+  onEditAudience?: (index: number, value: string) => void;
+  onEditCopy?: (field: string, value: string) => void;
+  heroPhotoControl?: ReactNode;
+  optionPhotoControl?: (number: OptionNumber) => ReactNode;
+};
+
+/** Keeps phrases such as "30-minute" from breaking across two lines. */
+const keepTogether = (text: string) => text.replace(/(\d)-(?=\w)/g, "$1‑");
+
+export default function CompanionshipDetailsPage({ googleBookingUrl, content, onEdit, onEditAudience, onEditCopy, heroPhotoControl, optionPhotoControl }: CompanionshipDetailsPageProps) {
+  const [selected, setSelected] = useState<OptionNumber>(1);
+  const { companionship, images } = content;
+  const long = { multiline: true, maxLength: 700 };
+
   const copy = (field: string, options?: { multiline?: boolean; maxLength?: number }) => onEditCopy
-    ? <EditableText value={content.copy[field]} label={field} onChange={(next) => onEditCopy(field, next)} {...options}/>
-    : content.copy[field];
-  return <div className={styles.page}>
-    <CompanionshipHero imageSrc={content.images.companionshipHero} photoControl={heroPhotoControl}/>
+    ? <EditableText value={content.copy[field]} label={field} onChange={(next) => onEditCopy(field, next)} {...options} />
+    : keepTogether(content.copy[field]);
+  const detail = (field: CompanionshipField, options: { multiline?: boolean; maxLength?: number } = { maxLength: 100 }) => onEdit
+    ? <EditableText value={companionship[field]} label={`Companionship ${field}`} onChange={(next) => onEdit(field, next)} {...options} />
+    : keepTogether(companionship[field]);
 
-    <section id="options" className={optionStyles.options} aria-label="Companionship options">
-      <nav className={optionStyles.servicesMenu} aria-label="Companionship options">
-        <h2>Companionship options</h2>
-        <ul role="tablist">{[1, 2, 3, 4, 5, 6].map((number) => <li key={number} role="presentation">
-          <button type="button" role="tab" id={`companionship-tab-${number}`} aria-controls={`companionship-option-${number}`} aria-selected={selectedOption === number} tabIndex={selectedOption === number ? 0 : -1} className={selectedOption === number ? optionStyles.activeService : undefined} onClick={() => setSelectedOption(number)} onKeyDown={(event) => selectOptionFromKeyboard(event, number)}>
-            <span>{content.copy[`option${number}Title`]}</span><span aria-hidden="true">›</span>
-          </button>
-        </li>)}</ul>
-      </nav>
-      <div className={optionStyles.optionsContent}>
-        <div className={optionStyles.optionList}>
-          <article id={`companionship-option-${selectedOption}`} role="tabpanel" aria-labelledby={`companionship-tab-${selectedOption}`}>
-            <p className={optionStyles.optionEyebrow}>{content.copy[`option${selectedOption}Title`]}</p>
-            <p className={optionStyles.optionIntro}>{copy(`option${selectedOption}Text`, { multiline: true })}</p>
-            <p className={optionStyles.optionDescription}>{copy(`option${selectedOption}Description`, { multiline: true })}</p>
-            <div className={optionStyles.reasons}>
-              <h3>Why choose us</h3>
-              <ul>{[1,2,3,4].map((number) => <li key={number}><span aria-hidden="true" />{copy(`option${selectedOption}Reason${number}`)}</li>)}</ul>
-            </div>
-            <div className={optionStyles.optionActions}>
-              <a className={optionStyles.optionPrimary} href="#consultation">Book a Free Consultation</a>
-            </div>
-          </article>
+  function choose(number: OptionNumber, event: MouseEvent<HTMLButtonElement>) {
+    // On phones the open option sits inside the list, so closing it would move the tapped name off screen.
+    const button = event.currentTarget;
+    const before = button.getBoundingClientRect().top;
+    flushSync(() => setSelected(number));
+    window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
+  }
+
+  return <div className={styles.page}>
+    <section className={styles.hero} aria-labelledby="companionship-title">
+      <div className={styles.heroPhoto}>
+        <Image src={images.companionshipHero} alt="An older woman and her companion laughing together over coffee" fill preload sizes="100vw" unoptimized={images.companionshipHero.startsWith("blob:")} />
+        {heroPhotoControl}
+      </div>
+      <div className={styles.inner}>
+        <div className={styles.heroCard}>
+          <h1 id="companionship-title">Personal Companionship</h1>
+          <div>
+            <p className={styles.lead}>{detail("description", { multiline: true, maxLength: 400 })}</p>
+            <a href="#consultation" className={styles.button}>{detail("primaryCta")}</a>
+            <p><strong>{companionship.hourlyRate} an hour.</strong> {companionship.minimum}. {companionship.startingTotal}.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section className={styles.audiencePricing} aria-labelledby="audience-heading">
-      <svg className={styles.audienceBotanical} viewBox="0 0 150 420" aria-hidden="true"><path d="M18 420C24 304 35 198 63 82M32 315C63 277 91 250 126 233M42 252C17 220 10 184 17 145M50 189C81 155 105 132 135 119M29 337C13 316 5 291 6 264"/><path d="M17 146C1 181 7 219 42 252C47 211 38 175 17 146ZM135 119C96 126 70 149 50 189C91 180 120 157 135 119ZM126 233C86 236 57 264 32 315C77 299 108 272 126 233ZM6 264C-1 293 7 318 29 337C34 307 25 282 6 264Z"/></svg>
-      <div className={styles.audienceCopy}><p className={styles.eyebrow}>{copy("audienceEyebrow")}</p><h2 id="audience-heading">{copy("audienceTitle", { multiline: true })}</h2><p>{copy("audienceIntro")}</p><ul>{content.companionship.audience.map((item, index) => <li key={index}><Check aria-hidden="true" />{onEditAudience ? <EditableText value={item} label={`Audience item ${index + 1}`} onChange={(next) => onEditAudience(index, next)} multiline maxLength={240}/> : item}</li>)}</ul><blockquote>{copy("audienceQuote")}</blockquote></div>
-      <article className={styles.premiumPricing}><p className={styles.eyebrow}>{copy("pricingEyebrow")}</p><h2>{editable("hourlyRate", content.companionship.hourlyRate)} <small>/ hour</small></h2><hr/><strong>{editable("minimum", content.companionship.minimum)}</strong><span>{editable("startingTotal", content.companionship.startingTotal)}</span><hr/><p>{copy("pricingNote", { multiline: true })}</p><a href="#consultation">{editable("primaryCta", content.companionship.primaryCta)} <span aria-hidden="true">→</span></a><small>{copy("pricingFootnote")}</small></article>
+    <section id="options" className={`${styles.inner} ${styles.options}`} aria-labelledby="options-heading">
+      <h2 id="options-heading">{copy("companionshipOptionsEyebrow", { maxLength: 80 })}</h2>
+      {optionNumbers.map((number) => {
+        const open = selected === number;
+        const image = images[`companionshipOption${number}`];
+        return <div key={number} className={styles.option}>
+          <button type="button" aria-expanded={open} aria-controls={`companionship-option-${number}`} onClick={(event) => choose(number, event)}>
+            {content.copy[`option${number}Title`]}<ChevronRight size={24} aria-hidden="true" />
+          </button>
+          <article id={`companionship-option-${number}`} hidden={!open}>
+            {(image || optionPhotoControl) && <div className={styles.optionPhoto}>
+              {image ? <Image src={image} alt="" fill sizes="(max-width: 900px) 100vw, 770px" unoptimized={image.startsWith("blob:")} /> : <p>No picture yet. Visitors see only the text.</p>}
+              {optionPhotoControl?.(number)}
+            </div>}
+            <div className={styles.optionText}>
+              <div>
+                <h3>{copy(`option${number}Title`, { maxLength: 60 })}</h3>
+                <p className={styles.summary}>{copy(`option${number}Text`, long)}</p>
+                <p>{copy(`option${number}Description`, { multiline: true })}</p>
+              </div>
+              <div>
+                <ul className={styles.reasons}>{[1, 2, 3, 4].map((reason) => <li key={reason}><Check size={20} aria-hidden="true" /><span>{copy(`option${number}Reason${reason}`)}</span></li>)}</ul>
+                <a href="#consultation" className={styles.button} aria-label={onEditCopy ? undefined : `${content.copy.bookNowLabel}: ${content.copy[`option${number}Title`]}`}>{copy("bookNowLabel", { maxLength: 30 })}</a>
+              </div>
+            </div>
+          </article>
+        </div>;
+      })}
     </section>
 
-    <section className={styles.boundary}><ShieldCheck aria-hidden="true" /><div><h2>{copy("boundaryTitle")}</h2><p>{copy("boundaryText", { multiline: true })}</p></div><p>{copy("boundaryFocus", { multiline: true })}</p></section>
-
-    <section className={styles.processSection}>
-      <div className={styles.process}><p className={styles.eyebrow}>{copy("companionshipProcessEyebrow")}</p><h2>{copy("companionshipProcessTitle")}</h2><div>{[1,2,3,4].map((number) => <article key={number}><b>{number}</b><h3>{copy(`companionshipProcess${number}Title`)}</h3><p>{copy(`companionshipProcess${number}Text`, { multiline: true })}</p></article>)}</div></div>
+    <section className={styles.audience} aria-labelledby="audience-heading">
+      <div className={`${styles.inner} ${styles.columns}`}>
+        <div>
+          <h2 id="audience-heading">{copy("audienceTitle", { multiline: true })}</h2>
+          <ul>{companionship.audience.map((item, index) => <li key={index}><Check size={22} aria-hidden="true" /><span>{onEditAudience ? <EditableText value={item} label={`Audience item ${index + 1}`} onChange={(next) => onEditAudience(index, next)} multiline maxLength={240} /> : item}</span></li>)}</ul>
+        </div>
+        <div className={styles.price}>
+          <p className={styles.rate}>{detail("hourlyRate")} <span>/ hour</span></p>
+          <p className={styles.lead}>{detail("minimum")}. {detail("startingTotal")}.</p>
+          <p>{copy("pricingNote", long)}</p>
+          <a href="#consultation" className={styles.button}>{detail("primaryCta")}</a>
+        </div>
+      </div>
     </section>
 
-    <ConsultationSection googleBookingUrl={googleBookingUrl} variant="companionship" editableCopy={content.copy} onEditCopy={onEditCopy}/>
+    <section className={`${styles.inner} ${styles.process}`} aria-labelledby="process-heading">
+      <h2 id="process-heading">{copy("companionshipProcessTitle")}</h2>
+      <ol>{[1, 2, 3, 4].map((step) => <li key={step}><h3>{copy(`companionshipProcess${step}Title`)}</h3><p>{copy(`companionshipProcess${step}Text`, long)}</p></li>)}</ol>
+    </section>
+
+    <section className={styles.booking} aria-labelledby="boundary-heading">
+      <div className={`${styles.inner} ${styles.columns}`}>
+        <div className={styles.boundary}>
+          <h2 id="boundary-heading">{copy("boundaryTitle")}</h2>
+          <p>{copy("boundaryText", long)}</p>
+          <p>{copy("boundaryFocus", long)}</p>
+        </div>
+        <div id="consultation" className={styles.form}>
+          <BookingCard companionshipOnly googleBookingUrl={googleBookingUrl} title={copy("companionshipConsultTitle", { maxLength: 80 })} note={copy("bookingFormNote", long)} />
+        </div>
+      </div>
+    </section>
   </div>;
 }
