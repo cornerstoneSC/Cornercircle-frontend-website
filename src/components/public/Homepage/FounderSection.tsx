@@ -35,6 +35,10 @@ const Copy = ({
     value
   );
 
+// Stops the title from breaking between "Dr." and the name.
+const keepNameTogether = (name: string) =>
+  name.replace(/\bDr\. \S+ \S+/, (match) => match.replaceAll(" ", "\u00a0"));
+
 export default function FounderSection({
   content,
   imageUrl,
@@ -55,7 +59,7 @@ export default function FounderSection({
           </p>
           <h2 id="founder-heading">
             <Copy
-              value={content.name}
+              value={onEdit ? content.name : keepNameTogether(content.name)}
               path="name"
               label="founder name"
               onEdit={onEdit}

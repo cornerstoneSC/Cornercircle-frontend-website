@@ -1,38 +1,38 @@
 .section {
   position: relative;
-  min-height: 820px;
-  overflow: hidden;
-  padding: 92px 24px;
+  container-type: inline-size;
+  padding-top: 110px;
   background: #f8f5ef;
   color: #34312f;
 }
 
-.section::before {
-  position: absolute;
-  inset: 56px 0 0;
-  background:
-    linear-gradient(rgba(224, 215, 202, 0.56), rgba(224, 215, 202, 0.56)),
-    url("/images/home/founder-background-ivory-no-trees.png") center / cover no-repeat;
-  content: "";
+/* A quiet room with a table and chairs, with one sheet of glass over all of it. */
+.section::before,
+.section::after { position: absolute; inset: 110px 0 0; content: ""; }
+.section::before { background: #e4d8c9 url("/images/home/founder-room-warm.jpg") center 60% / cover no-repeat; }
+.section::after {
+  border-top: 1px solid #fff;
+  background: linear-gradient(100deg, rgba(255, 252, 247, 0.74), rgba(255, 250, 243, 0.52) 50%, rgba(255, 255, 255, 0.18) 78%);
+  -webkit-backdrop-filter: blur(2.5px) saturate(1.1);
+  backdrop-filter: blur(2.5px) saturate(1.1);
 }
 
 .inner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(400px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
   align-items: center;
-  gap: clamp(70px, 8vw, 100px);
-  width: min(100%, 1160px);
-  min-height: 640px;
+  gap: clamp(40px, 6cqi, 90px);
+  width: min(100% - 80px, 1120px);
   margin: 0 auto;
 }
 
-.copy { max-width: 500px; }
+.copy { max-width: 540px; padding: 80px 0; }
 .eyebrow {
-  margin: 0 0 31px;
-  color: #ad7b25;
-  font-size: clamp(46px, 4.4vw, 58px);
+  margin: 0 0 28px;
+  color: #7f560f;
+  font-size: clamp(50px, 4.4cqi, 62px);
   font-weight: 400;
   line-height: 1;
   transform: rotate(-4deg);
@@ -43,21 +43,20 @@
   margin: 0;
   color: #34312f;
   font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(48px, 4.6vw, 58px);
-  font-weight: 400;
+  font-size: clamp(42px, 4.6cqi, 64px);
+  font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .rule { display: none; }
 .preview {
-  max-width: 470px;
-  margin: 32px 0 0;
-  color: #49433f;
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.8;
+  margin: 24px 0 0;
+  color: #34312f;
+  font-size: 18px;
+  line-height: 1.7;
+  text-wrap: pretty;
 }
 
 .button {
@@ -65,59 +64,56 @@
   min-height: 56px;
   align-items: center;
   justify-content: center;
-  margin-top: 34px;
-  padding: 15px 30px;
-  border: 1px solid #ad7b25;
-  border-radius: 2px;
-  background: #ad7b25;
-  color: #fffdf8;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  margin-top: 30px;
+  padding: 12px 28px;
+  border-radius: 6px;
+  background: #4d3b30;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
   text-decoration: none;
-  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition: background-color 180ms ease;
 }
-.button:hover { border-color: #8f621b; background: #8f621b; transform: translateY(-2px); }
-.button:focus-visible { outline: 2px solid #34312f; outline-offset: 4px; }
-.editorMeta { display: block; margin-top: 10px; color: #716961; font-size: 12px; }
-.editorAlt { position: absolute; z-index: 4; top: 70px; right: 16px; left: 16px; padding: 9px 12px; background: rgba(255,253,249,.92); color: #514b46; font-size: 12px; }
+.button:hover { background: #392a21; }
+.button:focus-visible { outline: 3px solid #4d3b30; outline-offset: 4px; }
+.editorMeta { display: block; margin-top: 10px; color: #5d544d; font-size: 12px; }
+.editorAlt { position: absolute; z-index: 4; top: 70px; right: 16px; left: 16px; padding: 9px 12px; background: rgba(255, 253, 249, 0.92); color: #514b46; font-size: 12px; }
 
 .portrait {
   position: relative;
-  align-self: start;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  margin-top: -78px;
-  margin-bottom: -42px;
+  height: 700px;
+  margin: -54px 0 64px;
   overflow: hidden;
   background: #e7dfd5;
 }
 .image { object-fit: cover; object-position: center top; }
-.placeholder { display: grid; height: 100%; place-content: center; justify-items: center; gap: 15px; padding: 30px; color: #8a8179; text-align: center; }
+.placeholder { display: grid; height: 100%; place-content: center; justify-items: center; gap: 15px; padding: 30px; color: #6f675f; text-align: center; }
 .placeholder svg { width: 65px; height: 65px; stroke-width: 1; }
 .portrait > div:last-of-type:not(.placeholder) { position: absolute; z-index: 3; top: 16px; right: 16px; }
 
-@media (max-width: 950px) {
-  .section { min-height: 0; padding: 70px 32px; }
-  .inner { grid-template-columns: 1fr; gap: 58px; min-height: 0; }
-  .copy { order: 2; max-width: 620px; }
-  .portrait { order: 1; width: min(620px, 100%); margin: 0 auto; }
+@container (max-width: 1050px) {
+  .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
 }
 
-@media (max-width: 600px) {
-  .section { padding: 62px 24px; }
-  .section::before {
-    display: block;
-    inset: 130px 0 0;
-    background:
-      linear-gradient(rgba(224, 215, 202, 0.64), rgba(224, 215, 202, 0.64)),
-      url("/images/home/founder-background-ivory-no-trees.png") center / cover no-repeat;
-  }
-  .inner { gap: 46px; }
-  .eyebrow { margin-bottom: 26px; font-size: 40px; }
-  .copy h2 { font-size: clamp(37px, 11vw, 42px); }
-  .preview { margin-top: 25px; font-size: 17px; line-height: 1.75; }
-  .button { min-height: 54px; margin-top: 29px; padding-inline: 27px; }
-  .portrait { width: 100%; }
+@container (max-width: 800px) {
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 0; width: min(100% - 48px, 620px); }
+  .copy { order: 2; max-width: none; padding: 36px 0 56px; }
+  .portrait { order: 1; height: auto; margin: -40px 0 0; aspect-ratio: 4 / 5; }
+  .eyebrow { margin-bottom: 20px; }
+  .preview { margin-top: 20px; }
+  .button { width: 100%; }
+}
+
+@media (max-width: 800px) {
+  .section { padding-top: 64px; }
+  .section::before,
+  .section::after { top: 64px; }
+  .section::before { background-position: 22% center; }
+  .section::after { background: linear-gradient(rgba(255, 252, 247, 0.35) 30%, rgba(255, 251, 245, 0.72) 42%); }
+}
+
+/* For people who ask their device for less see-through. */
+@media (prefers-reduced-transparency: reduce) {
+  .section::after { background: #eae0d4; }
 }
