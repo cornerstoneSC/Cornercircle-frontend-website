@@ -19,14 +19,13 @@ type CompanionshipDetailsPageProps = {
   onEdit?: (field: string, value: string) => void;
   onEditAudience?: (index: number, value: string) => void;
   onEditCopy?: (field: string, value: string) => void;
-  heroPhotoControl?: ReactNode;
   optionPhotoControl?: (number: OptionNumber) => ReactNode;
 };
 
 /** Keeps phrases such as "30-minute" from breaking across two lines. */
 const keepTogether = (text: string) => text.replace(/(\d)-(?=\w)/g, "$1‑");
 
-export default function CompanionshipDetailsPage({ googleBookingUrl, content, onEdit, onEditAudience, onEditCopy, heroPhotoControl, optionPhotoControl }: CompanionshipDetailsPageProps) {
+export default function CompanionshipDetailsPage({ googleBookingUrl, content, onEdit, onEditAudience, onEditCopy, optionPhotoControl }: CompanionshipDetailsPageProps) {
   const [selected, setSelected] = useState<OptionNumber>(1);
   const { companionship, images } = content;
   const long = { multiline: true, maxLength: 700 };
@@ -46,23 +45,32 @@ export default function CompanionshipDetailsPage({ googleBookingUrl, content, on
     window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
   }
 
+  function jumpTo(number: OptionNumber, event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    flushSync(() => setSelected(number));
+    const button = document.querySelector<HTMLButtonElement>(`[aria-controls="companionship-option-${number}"]`);
+    button?.focus({ preventScroll: true });
+    // On phones the option opens under its own name, so go straight to that name.
+    const target = window.matchMedia("(max-width: 900px)").matches ? button : document.getElementById("options");
+    target?.scrollIntoView();
+  }
+
   return <div className={styles.page}>
     <section className={styles.hero} aria-labelledby="companionship-title">
-      <div className={styles.heroPhoto}>
-        <Image src={images.companionshipHero} alt="An older woman and her companion laughing together over coffee" fill preload sizes="100vw" unoptimized={images.companionshipHero.startsWith("blob:")} />
-        {heroPhotoControl}
-      </div>
-      <div className={styles.inner}>
-        <div className={styles.heroCard}>
-          <h1 id="companionship-title">Personal Companionship</h1>
-          <div>
-            <p className={styles.lead}>{detail("description", { multiline: true, maxLength: 400 })}</p>
-            <a href="#consultation" className={styles.button}>{detail("primaryCta")}</a>
-            <p><strong>{companionship.hourlyRate} an hour.</strong> {companionship.minimum}. {companionship.startingTotal}.</p>
-          </div>
+      <div className={`${styles.inner} ${styles.heroText}`}>
+        <h1 id="companionship-title">Personal Companionship</h1>
+        <div>
+          <p className={styles.lead}>{detail("description", { multiline: true, maxLength: 400 })}</p>
+          <a href="#consultation" className={styles.button}>{detail("primaryCta")}</a>
+          <p><strong>{companionship.hourlyRate} an hour.</strong> {companionship.minimum}. {companionship.startingTotal}.</p>
         </div>
       </div>
     </section>
+    <div className={styles.inner}>
+      <nav className={styles.bar} aria-label="Jump to a companionship option">
+        {optionNumbers.map((number) => <a key={number} href="#options" onClick={(event) => jumpTo(number, event)}>{content.copy[`option${number}Title`].replaceAll("-", "‑")}<ChevronRight size={20} aria-hidden="true" /></a>)}
+      </nav>
+    </div>
 
     <section id="options" className={`${styles.inner} ${styles.options}`} aria-labelledby="options-heading">
       <h2 id="options-heading">{copy("companionshipOptionsEyebrow", { maxLength: 80 })}</h2>

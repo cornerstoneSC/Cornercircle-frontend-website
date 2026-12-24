@@ -43,7 +43,7 @@ export type CurrentServicesContent = {
   main: { eyebrow: string; title: string; description: string };
   companionship: { eyebrow: string; title: string; description: string; primaryCta: string; secondaryCta: string; hourlyRate: string; minimum: string; startingTotal: string; audience: string[] };
   eventPlanning: { eyebrow: string; title: string; description: string; primaryCta: string; secondaryCta: string };
-  images: { mainHero: string; companionshipCard: string; eventCard: string; companionshipHero: string; eventPlanningHero: string; companionshipOption1: string; companionshipOption2: string; companionshipOption3: string; companionshipOption4: string; companionshipOption5: string; companionshipOption6: string };
+  images: { mainHero: string; companionshipCard: string; eventCard: string; eventPlanningHero: string; companionshipOption1: string; companionshipOption2: string; companionshipOption3: string; companionshipOption4: string; companionshipOption5: string; companionshipOption6: string };
   copy: Record<string, string>;
 };
 
@@ -95,7 +95,7 @@ export const defaultCurrentServicesContent: CurrentServicesContent = {
   main: { eyebrow: "A more connected tomorrow", title: "Meaningful companionship.\nMemorable experiences.", description: "Personalized companionship and thoughtfully planned events for individuals, families, retirement homes, and senior communities." },
   companionship: { eyebrow: "Real connections. Brighter days.", title: "Companionship that\nmakes everyday life\nfeel brighter.", description: "Friendly, dependable company tailored to your interests, routines, and preferred pace.", primaryCta: "Book a free 30-minute consultation", secondaryCta: "Explore companionship options", hourlyRate: "$75", minimum: "Two-hour minimum", startingTotal: "Starting total $150", audience: ["Older adults seeking connection and meaningful social interaction", "Families arranging companionship for a loved one", "People wanting company for errands, appointments, or outings", "Retirement-home residents seeking individual engagement"] },
   eventPlanning: { eyebrow: "Events & group experiences", title: "Gatherings that feel\npersonal, joyful, and\nwell cared for.", description: "Thoughtfully planned experiences for retirement homes, senior communities, families, and local groups.", primaryCta: "Book a free 30-minute consultation", secondaryCta: "Explore event options" },
-  images: { mainHero: "/images/home/hero.jpg", companionshipCard: "/images/home/companionship-story.jpg", eventCard: "/images/home/hero.jpg", companionshipHero: "/images/services/companionship-kitchen.jpg", eventPlanningHero: "/images/services/event-planning-editorial-v3.png",
+  images: { mainHero: "/images/home/hero.jpg", companionshipCard: "/images/home/companionship-story.jpg", eventCard: "/images/home/hero.jpg", eventPlanningHero: "/images/services/event-planning-editorial-v3.png",
     // An empty option picture is simply not shown on the public page.
     companionshipOption1: "/images/services/companionship-hero.jpg", companionshipOption2: "", companionshipOption3: "/images/services/companionship-garden.jpg", companionshipOption4: "/images/home/companionship-story.jpg", companionshipOption5: "/images/services/companionship-kitchen.jpg", companionshipOption6: "" },
   copy: defaultServicesCopy,
@@ -104,9 +104,6 @@ export const defaultCurrentServicesContent: CurrentServicesContent = {
 export function normalizeCurrentServicesContent(value: Partial<CurrentServicesContent> | null | undefined): CurrentServicesContent {
   const savedCopy = { ...defaultServicesCopy, ...(value?.copy || {}) };
   if (savedCopy.mainSecondaryCta === "See how it works") savedCopy.mainSecondaryCta = "Our Location";
-  const images = { ...defaultCurrentServicesContent.images, ...(value?.images || {}) };
-  // The previous default banner has its subjects cropped; saved content still pointing at it moves to the new photo.
-  if (images.companionshipHero === "/images/services/companionship-hero-banner.png") images.companionshipHero = defaultCurrentServicesContent.images.companionshipHero;
 
   return {
     ...structuredClone(defaultCurrentServicesContent),
@@ -114,7 +111,7 @@ export function normalizeCurrentServicesContent(value: Partial<CurrentServicesCo
     main: { ...defaultCurrentServicesContent.main, ...(value?.main || {}) },
     companionship: { ...defaultCurrentServicesContent.companionship, ...(value?.companionship || {}), audience: value?.companionship?.audience || defaultCurrentServicesContent.companionship.audience },
     eventPlanning: { ...defaultCurrentServicesContent.eventPlanning, ...(value?.eventPlanning || {}) },
-    images,
+    images: { ...defaultCurrentServicesContent.images, ...(value?.images || {}) },
     copy: savedCopy,
     schemaVersion: 2,
   };
