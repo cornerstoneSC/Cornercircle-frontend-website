@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Event Terms and Cancellation Policy",
   description:
     "Terms, age requirements, and cancellation policy for Cornerstone Social Circle events.",
+  alternates: { canonical: "/event-terms" },
 };
 
 const sections = [

@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
-import { ADMIN_REMEMBERED_SESSION_MAX_AGE, ADMIN_SESSION_COOKIE, ADMIN_SESSION_MAX_AGE, createAdminSession } from "@/lib/admin-session";
+import { adminRole } from "@/lib/admin-role";
+import { ADMIN_REMEMBERED_SESSION_MAX_AGE, ADMIN_SESSION_COOKIE, ADMIN_SESSION_MAX_AGE, createAdminSession, type AdminSessionRole } from "@/lib/admin-session";
 
 type Attempt = { count: number; resetAt: number };
 const attempts = new Map<string, Attempt>();
@@ -40,12 +41,19 @@ export async function POST(request: Request) {
   const username = typeof body?.username === "string" ? body.username : "";
   const password = typeof body?.password === "string" ? body.password : "";
   let authenticated = false;
+  let role: AdminSessionRole = "admin";
+  // The configured username and password belong to the owner.
+  const tryLegacyCredentials = () => {
+    authenticated = legacyCredentialsMatch(username, password);
+    if (authenticated) role = "owner";
+  };
   try {
     const response = await fetch(`${backend}/api/v1/admin/auth/login`, { method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Auth-Token": authToken }, body: JSON.stringify({ username, password }), cache: "no-store", signal: AbortSignal.timeout(10000) });
     authenticated = response.ok;
+    if (response.ok) role = adminRole(await response.json().catch(() => null));
     if (response.status === 403) return Response.json({ message: "Frontend and backend admin security tokens do not match." }, { status: 503 });
-    if (response.status === 404 || response.status >= 500) authenticated = legacyCredentialsMatch(username, password);
-  } catch { authenticated = legacyCredentialsMatch(username, password); }
+    if (response.status === 404 || response.status >= 500) tryLegacyCredentials();
+  } catch { tryLegacyCredentials(); }
   if (!authenticated) {
     const current = attempts.get(key);
     attempts.set(key, {
@@ -61,7 +69,7 @@ export async function POST(request: Request) {
   }
   attempts.delete(key);
   const maxAge = body?.remember === true ? ADMIN_REMEMBERED_SESSION_MAX_AGE : ADMIN_SESSION_MAX_AGE;
-  const session = await createAdminSession(maxAge, "owner");
+  const session = await createAdminSession(maxAge, role);
   if (!session) return Response.json({ message: "Admin session security is not configured." }, { status: 503 });
   return new Response(null, {
     status: 204,

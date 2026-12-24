@@ -10,6 +10,7 @@ import type { HomepageContent } from "@/types/homepage";
 export const metadata: Metadata = {
   title: "Dr. Eya Touglo",
   description: "Meet Dr. Eya Touglo, founder of Cornerstone Social Circle.",
+  alternates: { canonical: "/founder" },
 };
 export default async function FounderPage() {
   let founder = structuredClone(defaultHomepageContent.founder);

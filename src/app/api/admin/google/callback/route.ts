@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { timingSafeEqual } from "node:crypto";
+import { adminRole } from "@/lib/admin-role";
 import { ADMIN_SESSION_COOKIE, ADMIN_SESSION_MAX_AGE, createAdminSession } from "@/lib/admin-session";
 
 const STATE_COOKIE = "csc_google_oauth_state";
@@ -80,11 +81,7 @@ export async function GET(request: Request) {
     }
     if (!authorizationResponse.ok) throw new Error("administrator authorization failed");
     const administrator = await authorizationResponse.json() as { id?: number; email?: string; active?: boolean };
-    const configuredOwners = (process.env.GOOGLE_OWNER_EMAILS || "")
-      .split(",")
-      .map((email) => email.trim().toLowerCase())
-      .filter(Boolean);
-    const role = administrator.id === 1 || configuredOwners.includes(profile.email.toLowerCase()) ? "owner" : "admin";
+    const role = adminRole({ id: administrator.id, email: profile.email });
     const session = await createAdminSession(ADMIN_SESSION_MAX_AGE, role);
     if (!session) throw new Error("session security is not configured");
     const storedNext = decodeURIComponent(cookieStore.get(NEXT_COOKIE)?.value || "");

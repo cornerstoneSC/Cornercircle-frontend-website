@@ -8,6 +8,7 @@ import { defaultCurrentServicesContent } from "@/lib/services-content";
 export const metadata: Metadata = {
   title: "Events & Group Experiences",
   description: "Thoughtfully planned social experiences for retirement homes, senior communities, families, and community groups.",
+  alternates: { canonical: "/services/event-planning" },
 };
 
 export default async function EventPlanningPage() {

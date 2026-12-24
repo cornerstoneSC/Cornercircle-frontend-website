@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Membership",
   description:
     "Join Cornerstone Social Circle and discover intentional gatherings, genuine friendships, and a welcoming community.",
+  alternates: { canonical: "/membership" },
 };
 
 export default async function MembershipRoute() {

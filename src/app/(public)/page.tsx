@@ -11,8 +11,11 @@ import {
   updateLegacyFounderIntro,
 } from "@/data/homepage";
 import type { HomepageContent } from "@/types/homepage";
+import type { Metadata } from "next";
 import type { Event } from "@/types/event";
 import { servicesPublicEnabled } from "@/lib/services-release";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const servicesEnabled = servicesPublicEnabled();

@@ -108,9 +108,9 @@ export default function NoEvents() {
                 </h3>
 
                 <p className="mt-2 max-w-sm text-sm leading-6 text-[#716B75]">
-                  Join our community to get updates
+                  Join our community to get updates{" "}
                   <br className="hidden sm:block" />
-                  and be notified when new events
+                  and be notified when new events{" "}
                   <br className="hidden sm:block" />
                   are announced.
                 </p>

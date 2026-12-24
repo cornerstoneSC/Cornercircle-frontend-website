@@ -21,13 +21,11 @@ export const metadata: Metadata = {
   },
   description:
     "Intentional gatherings that create authentic connections and lasting friendships.",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Cornerstone Social Circle",
     title: "Cornerstone Social Circle",
     description: "Intentional gatherings that create authentic connections and lasting friendships.",
-    url: "/",
     images: [{ url: "/logo/cornerstone-logo-navbar.png", alt: "Cornerstone Social Circle" }],
   },
   twitter: {
