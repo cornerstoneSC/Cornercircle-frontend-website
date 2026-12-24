@@ -1,11 +1,12 @@
 .page {
   padding: clamp(52px, 7vw, 96px) 24px clamp(70px, 9vw, 120px);
   overflow: hidden;
-  color: #222;
+  color: #34312f;
   background: #faf6ee;
 }
 .collage {
   position: relative;
+  display: flow-root;
   min-height: 940px;
   max-width: 1240px;
   margin: 0 auto;
@@ -61,43 +62,43 @@
 }
 .sectionLabel {
   margin: 0;
-  color: #a97420;
-  font-family: var(--font-founder-label), "Courier New", monospace;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  color: #6b4a38;
+  font-family: var(--font-founder-story), Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
 }
 .storyPanel {
-  position: absolute;
+  position: relative;
   z-index: 4;
-  top: 36px;
-  right: 0;
   width: min(540px, 48%);
   min-height: 690px;
+  margin: 36px 0 48px auto;
   padding: 55px 58px 42px;
-  text-align: center;
   background: rgba(255, 253, 249, 0.98);
 }
 .storyPanel h1 {
-  margin: 0 0 30px;
-  color: #a97420;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Garamond, serif;
-  font-size: clamp(36px, 3.3vw, 46px);
-  font-weight: 500;
+  margin: 0 0 26px;
+  color: #4d3b30;
+  font-family: var(--font-founder-story), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(44px, 3.7vw, 52px);
+  font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
+  letter-spacing: -0.015em;
 }
 .biography {
   margin-top: 0;
 }
 .biography p {
   margin: 0 0 17px;
-  font-family: var(--font-founder-body), Baskerville, Georgia, serif;
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: var(--font-founder-story), Georgia, serif;
+  font-size: 19.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.biography p:first-child {
+  font-size: 23px;
+  line-height: 1.5;
 }
 .editorial {
   display: grid;
@@ -114,11 +115,6 @@
 .editorialSolo .vision h2 {
   max-width: 100%;
 }
-.editorialSolo .visionIntro,
-.editorialSolo .communityBody p {
-  text-align: justify;
-  text-align-last: left;
-}
 .sectionLabel {
   display: flex;
   align-items: center;
@@ -127,28 +123,32 @@
 .vision h2 {
   max-width: 620px;
   margin: 34px 0 42px;
-  color: #a97420;
-  font-family: var(--font-cormorant), "Cormorant Garamond", Garamond, serif;
-  font-size: clamp(32px, 3.2vw, 42px);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  color: #4d3b30;
+  font-family: var(--font-founder-story), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(36px, 2.95vw, 42px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 .visionIntro {
   max-width: 650px;
   margin: 28px 0 0;
-  font-family: var(--font-founder-body), Baskerville, Georgia, serif;
-  font-size: 16px;
-  line-height: 1.65;
+  font-family: var(--font-founder-story), Georgia, serif;
+  font-size: 19.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .communityBody {
   margin-top: 30px;
 }
 .communityBody p {
   margin: 0 0 22px;
-  font-family: var(--font-founder-body), Baskerville, Georgia, serif;
-  font-size: 16px;
-  line-height: 1.65;
+  font-family: var(--font-founder-story), Georgia, serif;
+  font-size: 19.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .pillars {
   padding-left: 0;
@@ -164,18 +164,16 @@
 }
 .pillars h3 {
   margin: 0 0 11px;
-  color: #a97420;
-  font-family: var(--font-founder-label), "Courier New", monospace;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  color: #4d3b30;
+  font-family: var(--font-founder-story), Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
 }
 .pillars article p {
   margin: 0;
-  font-family: var(--font-founder-body), Baskerville, Georgia, serif;
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: var(--font-founder-story), Georgia, serif;
+  font-size: 19.5px;
+  line-height: 1.55;
 }
 @media (max-width: 1050px) {
   .collage {
@@ -224,44 +222,27 @@
   }
   .storyPanel {
     min-height: 0;
-    margin-top: 22px;
+    margin: 22px 0 0;
     padding: 42px 25px 34px;
   }
   .storyPanel h1 {
-    margin-bottom: 28px;
-    font-size: clamp(25px, 7.2vw, 34px);
+    font-size: clamp(32px, 10.4vw, 44px);
   }
-  .biography p {
-    font-size: 16px;
-    line-height: 1.55;
+  .biography p:first-child {
+    font-size: 22px;
   }
   .editorial {
     grid-template-columns: 1fr;
     gap: 48px;
     margin-top: 54px;
   }
-  .editorialSolo .visionIntro,
-  .editorialSolo .communityBody p {
-    text-align: left;
-    text-align-last: auto;
-  }
-  .visionIntro,
-  .communityBody p {
-    line-height: 1.58;
-  }
   .vision h2 {
     margin: 28px 0 32px;
-    font-size: clamp(30px, 8vw, 38px);
-    line-height: 1.08;
+    font-size: clamp(30px, 8.4vw, 38px);
   }
   .communityBody { margin-top: 0; }
   .pillars {
     padding-left: 0;
     border-left: 0;
-  }
-}
-@media (max-width: 360px) {
-  .storyPanel h1 {
-    font-size: 23px;
   }
 }

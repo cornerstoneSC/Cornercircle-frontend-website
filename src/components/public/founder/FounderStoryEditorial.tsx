@@ -1,22 +1,17 @@
 import Image from "next/image";
 import { UserRound } from "lucide-react";
-import { Libre_Baskerville, Space_Mono } from "next/font/google";
+import { Newsreader } from "next/font/google";
 
 import EditableText from "@/components/public/services/EditableText";
 import type { FounderContent } from "@/types/homepage";
 
 import styles from "./FounderStoryEditorial.module.css";
 
-const bodyFont = Libre_Baskerville({
+const storyFont = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-founder-body",
-});
-
-const labelFont = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-founder-label",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-founder-story",
 });
 
 const founderBrand = "Cornerstone Social Circle (CSC)";
@@ -83,7 +78,7 @@ export default function FounderStoryEditorial({
 }: Props) {
   return (
     <article
-      className={`${styles.page} ${bodyFont.variable} ${labelFont.variable}`}
+      className={`${styles.page} ${storyFont.variable}`}
     >
       <section
         className={styles.collage}
