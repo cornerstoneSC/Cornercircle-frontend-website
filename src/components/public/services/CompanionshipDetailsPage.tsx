@@ -95,11 +95,6 @@ export default function CompanionshipDetailsPage({ googleBookingUrl, content, on
       </div>
     </section>
 
-    <section className={`${styles.inner} ${styles.process}`} aria-labelledby="process-heading">
-      <h2 id="process-heading">{copy("companionshipProcessTitle")}</h2>
-      <ol>{[1, 2, 3, 4].map((step) => <li key={step}><h3>{copy(`companionshipProcess${step}Title`)}</h3><p>{copy(`companionshipProcess${step}Text`, long)}</p></li>)}</ol>
-    </section>
-
     <section className={styles.booking} aria-labelledby="boundary-heading">
       <div className={`${styles.inner} ${styles.columns}`}>
         <div className={styles.boundary}>
