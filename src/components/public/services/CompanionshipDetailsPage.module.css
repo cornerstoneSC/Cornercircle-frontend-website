@@ -45,12 +45,7 @@
 .page .price a:focus-visible { outline-color:#fff; }
 .price .rate { font-family:var(--font-cormorant),Georgia,serif; font-size:72px; font-weight:600; font-variant-numeric:lining-nums; line-height:1; }
 .rate>span:last-child { font-size:30px; }
-
-.process { display:grid; gap:44px; padding-block:80px; }
-.process ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:36px; }
-.process li { display:flex; flex-direction:column; gap:10px; padding-top:20px; border-top:1px solid #66756a; }
-.process li>span:first-child { font-family:var(--font-cormorant),Georgia,serif; font-size:40px; font-weight:600; font-variant-numeric:lining-nums; line-height:1; }
-.process h3 { font-size:29px; line-height:1.1; }
+.price .rateText { font-size:clamp(42px,4.4vw,60px); }
 
 .booking { background:var(--soft); }
 .boundary p { color:var(--muted); }
@@ -70,6 +65,5 @@
   .optionPhoto { aspect-ratio:4/3; margin-bottom:18px; }
   .optionText { gap:14px; }
   .optionText h3 { display:none; }
-  .columns,.process { padding-block:56px; }
-  .process ol { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .columns { padding-block:56px; }
 }

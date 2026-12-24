@@ -37,15 +37,16 @@ export default function EventPlanningDetailsPage({ googleBookingUrl, content, on
 
     <OptionPicker heading="Event planning options" numbers={optionNumbers} copyPrefix="experience" imagePrefix="eventOption" content={content} copy={copy} editing={!!onEditCopy} photoControl={optionPhotoControl} />
 
-    <section className={styles.audience} aria-labelledby="event-process-heading">
-      <div className={`${styles.inner} ${styles.process}`}>
-        <h2 id="event-process-heading">{copy("eventProcessTitle")}</h2>
-        <ol>{[1, 2, 3, 4].map((number) => <li key={number}>
-          <span aria-hidden="true">{number}</span>
-          <h3>{copy(`eventProcess${number}Title`)}</h3>
-          <p>{copy(`eventProcess${number}Text`, long)}</p>
-        </li>)}</ol>
+    <section className={styles.audience} aria-labelledby="event-audience-heading">
+      <div className={`${styles.inner} ${styles.columns}`}>
+        <div>
+          <h2 id="event-audience-heading">{copy("eventAudienceTitle", { multiline: true })}</h2>
+          <ul>{[1, 2, 3, 4].map((number) => <li key={number}><Check size={22} aria-hidden="true" /><span>{copy(`eventAudience${number}`, { multiline: true, maxLength: 240 })}</span></li>)}</ul>
+        </div>
         <div className={styles.price}>
+          <p className={`${styles.rate} ${styles.rateText}`}>{copy("eventPriceTitle", { maxLength: 60 })}</p>
+          <p className={styles.lead}>{copy("eventPriceText", long)}</p>
+          <p>{copy("eventPriceNote", long)}</p>
           <ConsultationLink googleBookingUrl={googleBookingUrl}>{onEdit ? <EditableText value={consultation} label="Event planning primaryCta" onChange={(next) => onEdit("primaryCta", next)} maxLength={100} /> : keepTogether(consultation)}</ConsultationLink>
         </div>
       </div>
