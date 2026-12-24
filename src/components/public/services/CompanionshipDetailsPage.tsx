@@ -11,7 +11,7 @@ import styles from "./CompanionshipDetailsPage.module.css";
 
 const optionNumbers = [1, 2, 3, 4, 5, 6] as const;
 type OptionNumber = (typeof optionNumbers)[number];
-type CompanionshipField = "description" | "hourlyRate" | "minimum" | "startingTotal" | "primaryCta";
+type CompanionshipField = "hourlyRate" | "minimum" | "startingTotal" | "primaryCta";
 
 type CompanionshipDetailsPageProps = {
   googleBookingUrl?: string;
@@ -45,32 +45,10 @@ export default function CompanionshipDetailsPage({ googleBookingUrl, content, on
     window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
   }
 
-  function jumpTo(number: OptionNumber, event: MouseEvent<HTMLAnchorElement>) {
-    event.preventDefault();
-    flushSync(() => setSelected(number));
-    const button = document.querySelector<HTMLButtonElement>(`[aria-controls="companionship-option-${number}"]`);
-    button?.focus({ preventScroll: true });
-    // On phones the option opens under its own name, so go straight to that name.
-    const target = window.matchMedia("(max-width: 900px)").matches ? button : document.getElementById("options");
-    target?.scrollIntoView();
-  }
-
   return <div className={styles.page}>
     <section className={styles.hero} aria-labelledby="companionship-title">
-      <div className={`${styles.inner} ${styles.heroText}`}>
-        <h1 id="companionship-title">Personal Companionship</h1>
-        <div>
-          <p className={styles.lead}>{detail("description", { multiline: true, maxLength: 400 })}</p>
-          <a href="#consultation" className={styles.button}>{detail("primaryCta")}</a>
-          <p><strong>{companionship.hourlyRate} an hour.</strong> {companionship.minimum}. {companionship.startingTotal}.</p>
-        </div>
-      </div>
+      <div className={styles.inner}><h1 id="companionship-title">Personal Companionship</h1></div>
     </section>
-    <div className={styles.inner}>
-      <nav className={styles.bar} aria-label="Jump to a companionship option">
-        {optionNumbers.map((number) => <a key={number} href="#options" onClick={(event) => jumpTo(number, event)}>{content.copy[`option${number}Title`].replaceAll("-", "‑")}<ChevronRight size={20} aria-hidden="true" /></a>)}
-      </nav>
-    </div>
 
     <section id="options" className={`${styles.inner} ${styles.options}`} aria-labelledby="options-heading">
       <h2 id="options-heading">{copy("companionshipOptionsEyebrow", { maxLength: 80 })}</h2>
