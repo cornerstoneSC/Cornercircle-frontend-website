@@ -1,5 +1,7 @@
 export type ConsultationType="COMPANIONSHIP"|"EVENT_PLANNING";
 export type ConsultationStatus="REQUESTED"|"SCHEDULED"|"COMPLETED"|"APPROVED"|"DECLINED"|"CANCELLED"|"NO_SHOW";
+/** Starts the notes of a question sent from the "Let’s talk" form, so the admin can tell it from a consultation request. */
+export const questionPrefix="QUESTION from the companionship page:\n";
 export type ServiceConsultation={id:string;type:ConsultationType;status:ConsultationStatus;name:string;email:string;phone:string|null;organization:string|null;preferredDate:string|null;preferredTime:string|null;clientNotes:string|null;adminNotes:string|null;googleCalendarEventId:string|null;createdAt:string;updatedAt:string};
 async function read(response:Response){const body=await response.json().catch(()=>null);if(!response.ok)throw new Error(body?.detail||body?.message||"Unable to complete the consultation request.");return body}
 export async function createConsultation(input:{type:ConsultationType;name:string;email:string;phone?:string;organization?:string;preferredDate?:string;preferredTime?:string;notes?:string;website?:string}){return read(await fetch("/api/service-consultations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(input)})) as Promise<ServiceConsultation>}

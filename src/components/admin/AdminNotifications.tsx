@@ -2,10 +2,13 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { getAdminDashboard, type AttentionItem } from "@/services/admin-dashboard.service";
+import { listConsultations, questionPrefix } from "@/services/service-consultations.service";
 import { usePathname } from "next/navigation";
 
+type AdminNotification = Pick<AttentionItem, "id" | "affectedCount" | "title" | "description" | "href">;
+
 type NotificationState = {
-  notifications: AttentionItem[];
+  notifications: AdminNotification[];
   affectedCount: number;
   loading: boolean;
   error: string;
@@ -14,8 +17,26 @@ type NotificationState = {
 
 const NotificationsContext = createContext<NotificationState | null>(null);
 
+/** Questions and consultation requests that still have the "Requested" status. */
+async function consultationItems(): Promise<AdminNotification[]> {
+  const href = "/admin/service-consultations";
+  try {
+    const waiting = (await listConsultations()).filter((item) => item.status === "REQUESTED");
+    const questions = waiting.filter((item) => item.clientNotes?.startsWith(questionPrefix.trim()));
+    const requests = waiting.filter((item) => !questions.includes(item));
+    const item = (id: string, name: string, items: typeof waiting): AdminNotification[] => items.length === 0 ? [] : [{
+      id, href, affectedCount: items.length,
+      title: `${items.length} new ${name}${items.length === 1 ? "" : "s"}`,
+      description: `Latest from ${items[0].name}. Change the status once you have replied.`,
+    }];
+    return [...item("service-questions", "question", questions), ...item("service-consultations", "consultation request", requests)];
+  } catch {
+    return [{ id: "service-consultations-unavailable", href, affectedCount: 0, title: "Consultations could not be checked", description: "Open Consultations to look for new questions." }];
+  }
+}
+
 export function AdminNotificationsProvider({ children }: { children: ReactNode }) {
-  const [notifications, setNotifications] = useState<AttentionItem[]>([]);
+  const [notifications, setNotifications] = useState<AdminNotification[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const inFlight = useRef(false);
@@ -25,8 +46,8 @@ export function AdminNotificationsProvider({ children }: { children: ReactNode }
     if (inFlight.current) return;
     inFlight.current = true;
     try {
-      const data = await getAdminDashboard();
-      setNotifications(data.attentionItems);
+      const [data, consultations] = await Promise.all([getAdminDashboard(), consultationItems()]);
+      setNotifications([...consultations, ...data.attentionItems]);
       setError("");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Unable to load notifications.");

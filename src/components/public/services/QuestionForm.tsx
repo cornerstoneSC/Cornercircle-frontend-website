@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { MailCheck } from "lucide-react";
+import { questionPrefix } from "@/services/service-consultations.service";
 import useConsultationRequest from "./useConsultationRequest";
 import styles from "./ServicesPage.module.css";
 
 /** Sends a visitor's question to the admin Consultations list, marked as a question. */
 export default function QuestionForm({ title, note }: { title: ReactNode; note: ReactNode }) {
-  const { submitted, setSubmitted, busy, error, submit } = useConsultationRequest("companionship", "QUESTION from the companionship page:\n");
+  const { submitted, setSubmitted, busy, error, submit } = useConsultationRequest("companionship", questionPrefix);
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { if (submitted) successRef.current?.focus(); }, [submitted]);
